@@ -175,7 +175,8 @@ export const automations = [
   {
     title: "voucher-generator-hub",
     tag: "Automação",
-    description: "Gera códigos de desconto Shopify de uso único a partir de catálogo no SharePoint, com trilha de auditoria.",
+    description:
+      "Gera vouchers de desconto Shopify em lote — link já com o desconto aplicado + QR opcional — pra times de marketing e atendimento que antes geravam um por um, na mão. Código PHP escrito com apoio de IA; versão atual também lê catálogo do SharePoint, com trilha de auditoria.",
     href: "https://github.com/eduserpa/voucher-generator-hub",
   },
   {
@@ -195,6 +196,77 @@ export const automations = [
     tag: "Export",
     description: "Exporta todas as notas do ActiveCampaign para CSV com nome de deal/contato resolvido.",
     href: "https://github.com/eduserpa/activecampaign-notes-export",
+  },
+];
+
+export const aiCaseStudies = [
+  {
+    title: "421 produtos migrados via API, zero CSV",
+    tag: "Migração de catálogo",
+    description:
+      "Conduzi com um agente de IA a migração completa de um e-commerce do WooCommerce pro Shopify direto pela Admin GraphQL API: produto, variante, imagem, metafield e SEO num único passo. Idempotente, resumível — sobreviveu a uma queda de energia real no meio do processo.",
+    stats: ["421 produtos criados", "1.983 imagens", "0 erros não recuperados"],
+    href: "/case-studies/migracao-catalogo-shopify-api.html",
+    featured: true,
+    colSpan: 2 as const,
+  },
+  {
+    title: "Wireframe virou loja Shopify em produção",
+    tag: "Migração de tema",
+    description:
+      "Remontei um design estático em HTML dentro de um tema Shopify real, só com seções nativas, via Shopify CLI + Admin API. No processo, o agente achou o motivo pelo qual 421 produtos ativos não apareciam pra ninguém na loja.",
+    stats: ["421 produtos publicados", "13 coleções", "1 bug crítico resolvido"],
+    href: "/case-studies/migracao-tema-shopify-ia.html",
+    featured: true,
+  },
+  {
+    title: "Scraper que sobrevive ao anti-bot",
+    tag: "Inteligência competitiva",
+    description:
+      "Monitoramento de concorrentes no Mercado Livre com navegação humanizada via Playwright. Rodando contra o site real, encontrei e corrigi 5 bugs de extração que nenhuma documentação revelaria.",
+    stats: ["5 bugs corrigidos", "12 campos por concorrente", "0 serviço pago"],
+    href: "/case-studies/scraper-mercado-livre-ia.html",
+    featured: true,
+  },
+];
+
+export const promptEngineeringCases = [
+  {
+    title: "Vouchers em lote, do jeito que Marketing/Atendimento usa",
+    tag: "Caso real · Werkey",
+    description:
+      "Direcionei um agente de IA a escrever o PHP de um gerador de vouchers de desconto em lote — link já com o desconto aplicado, QR opcional — pra tirar o time de marketing/atendimento da tela de gerar cupom um por um. Sem framework pesado: quem usa depois não é dev.",
+    stats: ["Manual → lote", "Link com desconto pré-aplicado", "0 código tocado pelo time"],
+    href: "/case-studies/gerador-vouchers-lote-werkey.html",
+    featured: true,
+    colSpan: 2 as const,
+  },
+  {
+    title: "Prompt que escreve follow-up de vendas sem soar genérico",
+    tag: "Demonstração autoral · Vendas",
+    description:
+      "Persona de SDR, formato de saída em XML, raciocínio separado da resposta final e few-shot com um caso-limite (lead frio) — pra transformar anotação crua de CRM em e-mail pronto pra enviar, sem virar follow-up de prateleira.",
+    stats: ["5 técnicas de prompt aplicadas", "Caso-limite incluído", "Exercício autoral"],
+    href: "/case-studies/prompt-followup-vendas-sdr.html",
+    featured: true,
+  },
+  {
+    title: "Prompt que faz triagem de ticket e já rascunha a resposta",
+    tag: "Demonstração autoral · Atendimento",
+    description:
+      "Mesma disciplina de prompt engineering aplicada a suporte: classifica urgência/categoria do ticket e escreve a primeira resposta, com regra explícita pra nunca devolver o tom irritado do cliente.",
+    stats: ["Triagem + resposta num só prompt", "Caso-limite: reembolso urgente", "Exercício autoral"],
+    href: "/case-studies/prompt-triagem-atendimento-zendesk.html",
+    featured: true,
+  },
+  {
+    title: "Um prompt, nenhum exemplo, um jogo jogável",
+    tag: "Demonstração autoral · Zero-shot",
+    description:
+      "Zero-shot: uma instrução única, sem exemplo de entrada/saída, gerando um jogo de arcade completo em HTML5 Canvas. O prompt exato está na página — e o resultado é jogável ali mesmo, sem sair do portfólio.",
+    stats: ["0 exemplos no prompt", "1 arquivo HTML autocontido", "Jogável na página"],
+    href: "/case-studies/prompt-zero-shot-jogo-html.html",
+    featured: true,
   },
 ];
 

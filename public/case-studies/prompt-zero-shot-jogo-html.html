@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-shot prompting: um prompt, um jogo funcional — Eduardo Serpa</title>
+  <meta name="description" content="Demonstração autoral de zero-shot prompting: um único prompt, sem nenhum exemplo, gerando um jogo HTML5 Canvas completo e jogável. Prompt exato incluído, jogável na própria página." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./case-study.css" />
+  <style>
+    .game-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    canvas#game {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      background: #0a0b0e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      touch-action: none;
+    }
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 640px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    .game-hud b { color: var(--lime); }
+    .play-btn {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--lime);
+      color: #0c0d11;
+      border: none;
+      border-radius: 100px;
+      padding: 0.65rem 1.6rem;
+      cursor: pointer;
+    }
+    .play-btn:hover { background: #d9f299; }
+    .touch-controls {
+      display: flex;
+      gap: 1rem;
+    }
+    .touch-controls button {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-raise);
+      color: var(--text);
+    }
+    .hint { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); text-align: center; }
+    @media (min-width: 700px) { .touch-controls { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">ES<span>.</span> / case study</span>
+  <a class="back" href="/#engenharia-de-prompt">← voltar ao portfólio</a>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Demonstração autoral — zero-shot prompting</p>
+  <h1>Um prompt, nenhum exemplo, um jogo jogável</h1>
+  <p class="dek">
+    <strong>Não é case de cliente — é exercício autoral.</strong> Zero-shot é dar a tarefa direto,
+    sem exemplo de entrada/saída, e confiar que uma instrução bem especificada (objetivo, regras,
+    formato de entrega, restrições visuais) é suficiente pra tarefas que o modelo já domina bem —
+    como um jogo de arcade clássico em HTML5 Canvas. O prompt abaixo é o texto exato dado, uma
+    única vez, sem iteração de exemplo. O resultado está jogável nesta mesma página.
+  </p>
+  <div class="stat-strip">
+    <div class="stat"><b>0</b><span>exemplos dados no prompt</span></div>
+    <div class="stat"><b>1</b><span>instrução única, sem iteração</span></div>
+    <div class="stat"><b>1</b><span>arquivo HTML autocontido, sem dependência</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">01</span>Por que zero-shot funciona aqui (e nem sempre funciona)</h2>
+    <p class="lead">Zero-shot é a aposta certa quando a tarefa é comum o suficiente pra não precisar de exemplo — não quando você só está com preguiça de escrever um.</p>
+    <p>
+      Nas outras duas demonstrações desta seção (follow-up de vendas e triagem de atendimento), o
+      few-shot foi indispensável: sem exemplo de caso-limite, o modelo devolvia sempre o mesmo tom
+      genérico. Aqui é o oposto — "jogo de nave desviando de asteroide em Canvas" é um padrão tão
+      bem conhecido que a instrução, se for específica o bastante (regras de jogo, formato de
+      entrega, restrição visual), já carrega informação suficiente. Dar exemplo aqui seria
+      redundante. Saber <strong>quando não precisa de few-shot</strong> também é engenharia de
+      prompt — não só empilhar técnica por empilhar.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>O prompt exato — zero-shot, sem exemplos</h2>
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <span>prompt-zero-shot-jogo.md</span>
+        <button class="copy-btn" id="copyBtn">Copiar</button>
+      </div>
+      <pre class="prompt-text" id="promptText">Crie um jogo de arcade em HTML5 Canvas puro (sem bibliotecas externas, sem framework),
+tema "nave espacial desviando de asteroides", como um único arquivo HTML autocontido
+(HTML + CSS + JS inline, nenhuma dependência de rede).
+
+Regras do jogo:
+- O jogador controla uma nave que se move para os lados (setas ou A/D) na parte de baixo
+  da tela.
+- Asteroides caem do topo em posições aleatórias, com velocidade e frequência crescentes
+  conforme o tempo de jogo aumenta (dificuldade progressiva).
+- Pontuação cresce continuamente enquanto o jogador sobrevive.
+- Colisão entre nave e asteroide encerra o jogo.
+
+Tela de game over:
+- Mostrar a pontuação final.
+- Botão para reiniciar o jogo sem recarregar a página.
+
+Controles:
+- Teclado: setas esquerda/direita ou A/D.
+- Suporte também a toque (botões esquerda/direita), pra funcionar em celular.
+
+Visual:
+- Paleta escura, fundo quase preto.
+- Nave em verde-limão (#CCEC7B).
+- Asteroides em tom âmbar/cinza, sem precisar de sprite externo — formas geométricas
+  desenhadas no Canvas já bastam.
+- Interface (pontuação, botões) em fonte monoespaçada.
+
+Entrega: só o código, sem explicação, pronto pra colar num arquivo .html e abrir direto
+no navegador.</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>O resultado — jogue agora</h2>
+    <p class="lead">Sem retoque de gameplay depois da primeira geração — o que está abaixo é o resultado direto do prompt acima.</p>
+    <div class="game-wrap">
+      <div class="game-hud">
+        <span>Pontos: <b id="scoreDisplay">0</b></span>
+        <span id="statusDisplay">Pressione Jogar</span>
+      </div>
+      <canvas id="game" width="640" height="400"></canvas>
+      <button class="play-btn" id="playBtn">▶ Jogar</button>
+      <div class="touch-controls">
+        <button id="touchLeft">◀</button>
+        <button id="touchRight">▶</button>
+      </div>
+      <p class="hint">Controles: setas ← → ou A/D. Em celular, use os botões acima.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="cta">
+  <a class="btn" href="/#contato">Quero uma automação/demo assim ↗</a>
+  <a class="ghost" href="/case-studies/prompt-followup-vendas-sdr.html">Ver a demonstração de few-shot pra Vendas →</a>
+</div>
+
+<footer class="foot">Exercício autoral de engenharia de prompt (zero-shot) — Eduardo Serpa.</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var text = document.getElementById('promptText');
+    if (!btn || !text) return;
+    btn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(text.innerText).then(function () {
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
+
+<script>
+(function () {
+  var canvas = document.getElementById('game');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var scoreDisplay = document.getElementById('scoreDisplay');
+  var statusDisplay = document.getElementById('statusDisplay');
+  var playBtn = document.getElementById('playBtn');
+  var touchLeft = document.getElementById('touchLeft');
+  var touchRight = document.getElementById('touchRight');
+
+  var ship = { w: 34, h: 22, x: W / 2 - 17, y: H - 40, speed: 320 };
+  var asteroids = [];
+  var keys = { left: false, right: false };
+  var score = 0;
+  var spawnTimer = 0;
+  var spawnInterval = 1.1;
+  var running = false;
+  var lastTime = 0;
+  var rafId = null;
+
+  function resetGame() {
+    ship.x = W / 2 - ship.w / 2;
+    asteroids = [];
+    score = 0;
+    spawnTimer = 0;
+    spawnInterval = 1.1;
+    scoreDisplay.textContent = '0';
+  }
+
+  function spawnAsteroid() {
+    var r = 14 + Math.random() * 20;
+    asteroids.push({
+      x: Math.random() * (W - r * 2) + r,
+      y: -r,
+      r: r,
+      speed: 90 + Math.random() * 60 + score * 0.4
+    });
+  }
+
+  function rectCircleCollide(rx, ry, rw, rh, cx, cy, cr) {
+    var closestX = Math.max(rx, Math.min(cx, rx + rw));
+    var closestY = Math.max(ry, Math.min(cy, ry + rh));
+    var dx = cx - closestX, dy = cy - closestY;
+    return (dx * dx + dy * dy) < (cr * cr);
+  }
+
+  function drawShip() {
+    ctx.fillStyle = '#ccec7b';
+    ctx.beginPath();
+    ctx.moveTo(ship.x + ship.w / 2, ship.y);
+    ctx.lineTo(ship.x, ship.y + ship.h);
+    ctx.lineTo(ship.x + ship.w, ship.y + ship.h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawAsteroid(a) {
+    ctx.fillStyle = '#e8a659';
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.stroke();
+  }
+
+  function update(dt) {
+    if (keys.left) ship.x -= ship.speed * dt;
+    if (keys.right) ship.x += ship.speed * dt;
+    ship.x = Math.max(0, Math.min(W - ship.w, ship.x));
+
+    spawnTimer += dt;
+    if (spawnTimer >= spawnInterval) {
+      spawnTimer = 0;
+      spawnAsteroid();
+      if (spawnInterval > 0.45) spawnInterval -= 0.012;
+    }
+
+    for (var i = asteroids.length - 1; i >= 0; i--) {
+      var a = asteroids[i];
+      a.y += a.speed * dt;
+      if (rectCircleCollide(ship.x, ship.y, ship.w, ship.h, a.x, a.y, a.r)) {
+        return gameOver();
+      }
+      if (a.y - a.r > H) asteroids.splice(i, 1);
+    }
+
+    score += dt * 10;
+    scoreDisplay.textContent = Math.floor(score);
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0a0b0e';
+    ctx.fillRect(0, 0, W, H);
+    drawShip();
+    for (var i = 0; i < asteroids.length; i++) drawAsteroid(asteroids[i]);
+  }
+
+  function loop(t) {
+    if (!running) return;
+    var dt = Math.min((t - lastTime) / 1000, 0.05);
+    lastTime = t;
+    update(dt);
+    render();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function gameOver() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    statusDisplay.textContent = 'Fim de jogo — pontos: ' + Math.floor(score);
+    playBtn.textContent = '↻ Jogar de novo';
+    playBtn.style.display = 'inline-block';
+  }
+
+  function startGame() {
+    resetGame();
+    running = true;
+    statusDisplay.textContent = 'Em jogo';
+    playBtn.style.display = 'none';
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  playBtn.addEventListener('click', startGame);
+
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].indexOf(e.key) !== -1) e.preventDefault();
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+  });
+
+  function bindHold(el, onDown, onUp) {
+    el.addEventListener('mousedown', onDown);
+    el.addEventListener('touchstart', function (e) { e.preventDefault(); onDown(); });
+    el.addEventListener('mouseup', onUp);
+    el.addEventListener('mouseleave', onUp);
+    el.addEventListener('touchend', function (e) { e.preventDefault(); onUp(); });
+  }
+  bindHold(touchLeft, function () { keys.left = true; }, function () { keys.left = false; });
+  bindHold(touchRight, function () { keys.right = true; }, function () { keys.right = false; });
+
+  render();
+})();
+</script>
+</body>
+</html>

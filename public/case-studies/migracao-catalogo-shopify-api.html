@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>421 produtos migrados via API com um agente de IA — Eduardo Serpa</title>
+  <meta name="description" content="Case study: migração completa de catálogo WooCommerce → Shopify via Admin GraphQL API, conduzida com Claude Code. 421 produtos, 1.983 imagens, zero erros não recuperados." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./case-study.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">ES<span>.</span> / case study</span>
+  <a class="back" href="/#ia-prompt-engineering">← voltar ao portfólio</a>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Case study — migração de e-commerce com agente de IA</p>
+  <h1>421 produtos, uma loja Shopify criada inteira via API</h1>
+  <p class="dek">
+    Migração completa da Conceito Metais (metais sanitários e hospitalares) do WooCommerce
+    para o Shopify — conduzida por mim com um agente de IA (Claude Code) operando direto contra a
+    Admin GraphQL API. <strong>Sem CSV, sem import manual.</strong> Scripts idempotentes, testados
+    em 1 registro antes do lote, sobrevivendo a uma queda de energia real no meio do processo.
+  </p>
+  <div class="stat-strip">
+    <div class="stat"><b>421</b><span>produtos criados via API</span></div>
+    <div class="stat"><b>1.983</b><span>imagens processadas</span></div>
+    <div class="stat"><b>13</b><span>coleções inteligentes</span></div>
+    <div class="stat"><b>4</b><span>metafields customizados</span></div>
+    <div class="stat"><b>0</b><span>erros não recuperados</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">01</span>Por que via API, não CSV</h2>
+    <p class="lead">A rota óbvia — gerar uma planilha e importar pelo admin — foi descartada cedo por três motivos concretos.</p>
+    <p>
+      Import de CSV não é idempotente (rodar duas vezes duplica produto), não valida contra o
+      schema real da API no momento da escrita, e não compõe em um único passo produto + variante
+      + imagem já referenciada + metafield + SEO — que é exatamente o que a mutation
+      <code>productSet</code> faz de uma vez. A trilha via API também permitiu tratar cada etapa
+      como um script Python versionado, resumível e testável isoladamente — decisivo quando a
+      energia caiu no meio do upload de imagens.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>O pipeline</h2>
+    <p class="lead">Doze etapas, cada uma na ordem real de dependência dos dados.</p>
+    <ol class="pipeline">
+      <li><b>Download das imagens</b><span>1.983 fotos de produto, organizadas por SKU.</span></li>
+      <li><b>Conversão para WEBP</b><span>Formato mais leve, sem perda perceptível.</span></li>
+      <li><b>Upload em massa pro Shopify Files</b><span><code>stagedUploadsCreate</code> → POST multipart → <code>fileCreate</code> → poll até <code>READY</code>. Resumível — sobreviveu a uma queda de energia real.</span></li>
+      <li><b>Detecção de arquivos órfãos</b><span>40 duplicados reais encontrados e removidos.</span></li>
+      <li><b>Schema de metafields</b><span>Definido via <code>metafieldDefinitionCreate</code> antes de qualquer produto existir.</span></li>
+      <li><b>Planilha intermediária</b><span>Produto + preço + custo + imagem resolvida + metafields, cruzando duas fontes de dado.</span></li>
+      <li><b>Criação dos 421 produtos</b><span>Testado em 1 produto real e verificado por query antes do lote inteiro via <code>productSet</code>.</span></li>
+      <li><b>Coleções inteligentes</b><span>Regra automática por categoria (<code>ruleSet</code>) em vez de associação manual — sem risco de corrida com a criação em paralelo.</span></li>
+      <li><b>Taxonomia padrão do Shopify</b><span>14 categorias em português mapeadas por busca semântica na taxonomia oficial em inglês.</span></li>
+      <li><b>Estoque em lote</b><span><code>inventorySetQuantities</code> em batches de 100.</span></li>
+      <li><b>Publicação no canal de vendas</b><span>Achado real: <code>ACTIVE</code> sozinho não deixa nada visível na loja.</span></li>
+      <li><b>Páginas e blog</b><span>Extraídos da API REST pública do WordPress de origem, recriados nativamente no Shopify.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Os metafields — e por que a ordem de exibição importava</h2>
+    <p class="lead">A decisão de maior impacto aqui não foi técnica, foi de conteúdo.</p>
+    <p>
+      Definida a ordem de exibição na página (texto agêntico → características → descrição
+      nativa), a primeira versão citava literalmente as primeiras frases da própria descrição nos
+      três campos — empilhados, a mesma frase apareceria três vezes seguidas. A correção: reescrever
+      a geração para usar só fatos estruturados ou detectados por regex no texto de origem, nunca
+      citação literal. Cada campo passou a ter redação própria, sem inventar nenhuma especificação
+      que não estivesse comprovada no dado real.
+    </p>
+    <div class="card-list">
+      <div class="card"><code class="key">custom.texto_intro_ia</code>
+        <p>Parágrafo pronto pensado para responder busca agêntica/IA — categoria real + mecanismo detectado + contexto institucional + palavras-chave reais. Não é rascunho/instrução.</p></div>
+      <div class="card"><code class="key">custom.caracteristicas</code>
+        <p>Parágrafo com foco em SEO, mesma disciplina de fatos verificados — sem repetir a descrição nativa.</p></div>
+      <div class="card"><code class="key">custom.dimensoes</code>
+        <p>Altura / largura / profundidade / peso (JSON) — só os campos que existem de fato no dado de origem.</p></div>
+      <div class="card"><code class="key">custom.perguntas_respostas</code>
+        <p>5 a 10 pares pergunta/resposta por produto (JSON). Cada resposta condicional só entra se o fato aparecer no texto de origem.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Bugs reais, encontrados só rodando contra produção</h2>
+    <p class="lead">Nenhum destes apareceria lendo documentação — só rodando contra a API de verdade e questionando cada anomalia.</p>
+
+    <div class="bug"><span class="tag">Achado</span>
+      <div><h4>Arquivos órfãos por sufixo automático do Shopify</h4>
+      <p>Um upload que falha e é reenviado ganha um sufixo <code>_uuid</code> do próprio Shopify, porque já existe arquivo com aquele nome — mas o original, sem sufixo, nunca foi registrado no mapa local. 40 duplicados silenciosos. A checagem só encontrou o problema depois de normalizar esse sufixo antes de agrupar por nome.</p></div>
+    </div>
+    <div class="bug"><span class="tag">Achado</span>
+      <div><h4>Campo obrigatório não óbvio em <code>inventorySetQuantities</code></h4>
+      <p>API rejeitava o payload pedindo <code>ignoreCompareQuantity</code> — não era o erro esperado pela leitura da documentação.</p></div>
+    </div>
+    <div class="bug"><span class="tag">Achado</span>
+      <div><h4><code>\n</code> literal vazando pra descrição pública</h4>
+      <p>O export do WooCommerce trazia um "\n" literal de dois caracteres (não uma quebra de linha real) que ia direto pro HTML da descrição. Reportado pelo cliente olhando a loja de verdade. Corrigido na origem e reaplicado nos 421 produtos já criados.</p></div>
+    </div>
+    <div class="bug"><span class="tag">Achado</span>
+      <div><h4>Categoria com nome inconsistente virando coleção duplicada</h4>
+      <p><code>Dispenser</code> vs. <code>Dispensers</code> — corrigido normalizando o dado na origem, não só mesclando a coleção. No processo, 3 dos 5 produtos ali dentro estavam categorizados errado desde o catálogo original.</p></div>
+    </div>
+    <div class="bug"><span class="tag">Achado</span>
+      <div><h4><code>status: ACTIVE</code> ≠ visível na loja</h4>
+      <p>368 produtos ativos, zero publicados no canal de vendas até essa etapa faltante ser identificada e rodada explicitamente.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Práticas de engenharia</h2>
+    <div class="grid-2">
+      <div><h4>Dry-run sempre primeiro</h4><p>Todo script muta produção só com flag explícita (<code>--publicar</code>).</p></div>
+      <div><h4>Idempotência obrigatória</h4><p>Retomar depois de uma queda não duplica nada.</p></div>
+      <div><h4>Introspecção de schema</h4><p>Consulta o schema real da API antes de montar mutation nova.</p></div>
+      <div><h4>1 registro antes do lote</h4><p>Validado por query, não só "não deu erro".</p></div>
+      <div><h4>Checkpoint persistente</h4><p>Estado do projeto sobrevive a queda de sessão.</p></div>
+      <div><h4>Zero fabricação</h4><p>Conteúdo gerado só afirma fato comprovado na origem.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>O prompt que conduziu o processo</h2>
+    <p class="lead">Não é uma "frase mágica" — é o conjunto de restrições de processo que evitou dado corrompido, duplicação e retrabalho numa migração real de 421 produtos.</p>
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <span>prompt-engenharia-migracao-ecommerce-ia.md</span>
+        <button class="copy-btn" id="copyBtn">Copiar</button>
+      </div>
+      <pre class="prompt-text" id="promptText">Contexto e papel
+-----------------
+Você vai conduzir a migração do catálogo de [NOME DA LOJA] de [PLATAFORMA DE ORIGEM] para
+[PLATAFORMA DE DESTINO], operando direto contra a Admin API, não via import manual de CSV.
+Leia as credenciais de [caminho do .env] direto do arquivo — nunca peça pra colar no chat.
+
+Regras de processo (não negociáveis)
+-----------------
+1. DRY-RUN SEMPRE PRIMEIRO. Script que muta produção só executa de verdade com flag explícita.
+2. IDEMPOTÊNCIA OBRIGATÓRIA. Verificar o que já existe antes de criar — retomar não duplica.
+3. INTROSPECÇÃO DE SCHEMA antes de montar mutation nova — consultar a API, não adivinhar.
+4. TESTAR EM 1 REGISTRO REAL antes do lote, validado por query.
+5. CHECKPOINT DE ESTADO persistente, atualizado a cada etapa — lido primeiro em sessão nova.
+6. ZERO FABRICAÇÃO em conteúdo gerado — todo fato precisa estar comprovado na origem.
+7. AÇÕES DE RISCO pedem confirmação explícita antes de executar contra produção.
+8. PROCESSOS LONGOS rodam em background, com progresso resumido (ex.: a cada 5%).
+
+Ordem de execução (adapte à dependência real do seu caso)
+-----------------
+1. Preparação de imagens/mídia
+2. Conversão de formato
+3. Upload pro destino, resumível
+4. Checagem de duplicatas/órfãos
+5. Schema customizado ANTES de criar produtos
+6. Planilha/estrutura intermediária
+7. Criação dos produtos — testar 1, depois lote
+8. Categorização — regra automática > associação manual
+9. Taxonomia oficial da plataforma, se existir
+10. Estoque
+11. Publicação no(s) canal(is) — confirmar que "ativo" = "visível"
+12. Conteúdo institucional/blog
+
+Valide o número real via API ao final de cada etapa, contra a quantidade esperada.</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Por que cada regra existe</h2>
+    <div class="table-wrap">
+      <table class="reason">
+        <thead><tr><th>Regra</th><th>Problema real que ela evitou</th></tr></thead>
+        <tbody>
+          <tr><td>Dry-run primeiro</td><td>Risco de duplicar 421 produtos reais numa loja de verdade.</td></tr>
+          <tr><td>Idempotência</td><td>Uma queda de energia real interrompeu o upload de imagens no meio.</td></tr>
+          <tr><td>Introspecção de schema</td><td>Pegou 2 erros de campo obrigatório antes de rodarem contra produção.</td></tr>
+          <tr><td>Testar 1 registro</td><td>Um bug de contagem de coluna só apareceu comparando índice por índice.</td></tr>
+          <tr><td>Checkpoint de estado</td><td>Sem ele, uma sessão nova precisaria reconstruir tudo manualmente — o que já aconteceu uma vez.</td></tr>
+          <tr><td>Zero fabricação</td><td>Conteúdo publicável sem revisão humana campo a campo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="cta">
+  <a class="btn" href="/#contato">Quero algo parecido no meu e-commerce ↗</a>
+  <a class="ghost" href="/case-studies/migracao-tema-shopify-ia.html">Ver o case da migração de tema →</a>
+</div>
+
+<footer class="foot">Conceito Metais · migração para Shopify conduzida por Eduardo Serpa com Claude Code, ponta a ponta via Admin GraphQL API.</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var text = document.getElementById('promptText');
+    if (!btn || !text) return;
+    btn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(text.innerText).then(function () {
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@ import { Stack } from "./components/Stack";
 import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
 import { Automations } from "./components/Automations";
+import { PromptEngineering } from "./components/PromptEngineering";
+import { AICaseStudies } from "./components/AICaseStudies";
 import { Education } from "./components/Education";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -23,6 +25,8 @@ export default function App() {
         <Experience />
         <Projects />
         <Automations />
+        <PromptEngineering />
+        <AICaseStudies />
         <Education />
         <Contact />
       </main>

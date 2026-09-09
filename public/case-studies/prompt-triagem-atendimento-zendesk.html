@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt de triagem de atendimento com CoT e few-shot — Eduardo Serpa</title>
+  <meta name="description" content="Demonstração autoral de engenharia de prompt: classifica urgência/categoria de um ticket de suporte e rascunha a primeira resposta, com persona, formato estruturado, few-shot e chain-of-thought separado." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./case-study.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">ES<span>.</span> / case study</span>
+  <a class="back" href="/#engenharia-de-prompt">← voltar ao portfólio</a>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Demonstração autoral de skill — engenharia de prompt aplicada a Atendimento</p>
+  <h1>Um prompt que triagem o ticket e já rascunha a resposta</h1>
+  <p class="dek">
+    <strong>Não é case de cliente — é exercício autoral</strong>, aplicando a mesma disciplina de
+    prompt engineering a uma tarefa comum de suporte: ler o texto bruto de um ticket, classificar
+    urgência/categoria, e já escrever a primeira resposta — sem nunca devolver ao cliente o tom
+    irritado que ele usou.
+  </p>
+  <div class="stat-strip">
+    <div class="stat"><b>2</b><span>saídas num só prompt: triagem interna + resposta ao cliente</span></div>
+    <div class="stat"><b>2</b><span>exemplos, incl. 1 caso-limite (reembolso urgente)</span></div>
+    <div class="stat"><b>4</b><span>regras, todas em framing positivo</span></div>
+    <div class="stat"><b>0</b><span>cliente real — exercício autoral</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">01</span>O problema que o prompt resolve</h2>
+    <p class="lead">Triagem errada custa tempo de resposta em ticket urgente; resposta genérica custa a confiança do cliente.</p>
+    <p>
+      Um analista de suporte, olhando dezenas de tickets, precisa decidir rápido qual é urgente de
+      verdade — e depois escrever uma resposta que reconheça o problema específico, não um
+      "recebemos sua mensagem" de prateleira. O risco maior é justamente no ticket difícil: um
+      cliente irritado ameaçando cancelar, onde a resposta errada (genérica, ou no mesmo tom
+      alterado) piora a situação em vez de resolver.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>O prompt completo</h2>
+    <p class="lead">Persona de suporte sênior, formato estruturado, regras em framing positivo, e um caso-limite de reembolso urgente.</p>
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <span>prompt-triagem-atendimento-zendesk.md</span>
+        <button class="copy-btn" id="copyBtn">Copiar</button>
+      </div>
+      <pre class="prompt-text" id="promptText">&lt;persona&gt;
+Você é um analista de atendimento sênior de suporte ao cliente via Zendesk, especialista em
+priorizar tickets corretamente e responder com empatia genuína, sem soar copiado e colado.
+&lt;/persona&gt;
+
+&lt;tarefa&gt;
+Você vai receber o texto bruto de um ticket de suporte. Sua tarefa é:
+1. Classificar o ticket (categoria + urgência).
+2. Redigir uma primeira resposta pronta pra enviar ao cliente.
+&lt;/tarefa&gt;
+
+&lt;formato_de_saida&gt;
+Responda sempre nesta estrutura:
+
+&lt;triagem&gt;
+Categoria: [reembolso/técnico/dúvida de uso/reclamação/outro]
+Urgência: [alta/média/baixa]
+Sinal que define a urgência: [uma frase citando o que no texto do cliente indica isso]
+&lt;/triagem&gt;
+
+&lt;resposta&gt;
+[corpo da primeira resposta ao cliente, pronta pra enviar]
+&lt;/resposta&gt;
+
+A tag &lt;triagem&gt; é uso interno da equipe, nunca é enviada ao cliente. Preencha sempre
+as duas tags, nessa ordem.
+&lt;/formato_de_saida&gt;
+
+&lt;regras&gt;
+1. Sempre reconheça o problema específico citado pelo cliente na primeira frase da
+   resposta — nunca abra com uma saudação genérica sem contexto.
+2. Quando o cliente mencionar cancelamento, reembolso ou "nunca mais compro", sempre marque
+   urgência alta e ofereça um próximo passo concreto (não só "vamos verificar").
+3. Sempre termine a resposta com uma pergunta ou próximo passo claro, pra o cliente sempre
+   saber o que esperar depois.
+4. Sempre mantenha tom empático mesmo em ticket de reclamação dura — responda com calma
+   independente do tom usado pelo cliente.
+&lt;/regras&gt;
+
+&lt;exemplos&gt;
+Exemplo 1 — dúvida simples:
+Ticket: "Como eu troco o endereço de entrega de um pedido que já fiz?"
+
+&lt;triagem&gt;
+Categoria: dúvida de uso
+Urgência: baixa
+Sinal que define a urgência: pergunta objetiva sem menção a prazo ou problema já ocorrido
+&lt;/triagem&gt;
+&lt;resposta&gt;
+Oi! Pra trocar o endereço de um pedido já feito, me confirma o número do pedido que eu já
+verifico se ainda dá pra alterar antes do envio. Assim que você mandar, te retorno com o
+próximo passo.
+&lt;/resposta&gt;
+
+Exemplo 2 — reclamação com ameaça de cancelamento (caso-limite):
+Ticket: "Terceira vez que meu pedido atrasa. Já não aguento mais, quero meu dinheiro de
+volta e nunca mais compro aqui."
+
+&lt;triagem&gt;
+Categoria: reembolso
+Urgência: alta
+Sinal que define a urgência: menção a reincidência ("terceira vez") + pedido explícito de reembolso + intenção de não comprar mais
+&lt;/triagem&gt;
+&lt;resposta&gt;
+Sinto muito pelo atraso, principalmente sendo a terceira vez — isso não é o padrão que
+queremos pra você. Já estou abrindo o processo de reembolso do seu pedido agora e te aviso
+assim que ele for confirmado. Consegue me passar o número do pedido pra eu já adiantar?
+&lt;/resposta&gt;
+&lt;/exemplos&gt;
+
+Agora classifique e responda o ticket abaixo:
+
+{{TEXTO_BRUTO_DO_TICKET}}</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Onde cada técnica aparece</h2>
+    <div class="table-wrap">
+      <table class="reason">
+        <thead><tr><th>Técnica</th><th>Onde aparece</th><th>Por que importa</th></tr></thead>
+        <tbody>
+          <tr><td>Persona</td><td>Tag <code>&lt;persona&gt;</code></td><td>Ancora tom empático e critério de priorização antes de qualquer classificação.</td></tr>
+          <tr><td>Formato estruturado</td><td>Tag <code>&lt;formato_de_saida&gt;</code></td><td>Separa dado de uso interno (triagem) do texto que realmente vai pro cliente.</td></tr>
+          <tr><td>Chain-of-Thought separado</td><td><code>&lt;triagem&gt;</code> vs. <code>&lt;resposta&gt;</code></td><td>A classificação de urgência fica documentada pro time, sem vazar linguagem interna ("urgência alta") pro cliente.</td></tr>
+          <tr><td>Few-shot com caso-limite</td><td>Bloco <code>&lt;exemplos&gt;</code> (dúvida simples + reembolso urgente)</td><td>O caso de reclamação dura ensina o modelo a nunca devolver o tom irritado, e a sempre dar próximo passo concreto.</td></tr>
+          <tr><td>Framing positivo</td><td>Regra 4 ("responda com calma independente do tom") em vez de "não copie o tom do cliente"</td><td>Instrução afirmativa é mais fácil de seguir de forma consistente que uma proibição.</td></tr>
+          <tr><td>Placeholder reutilizável</td><td><code>{{TEXTO_BRUTO_DO_TICKET}}</code></td><td>Prompt plugável em qualquer ticket, não escrito pra 1 caso específico.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="cta">
+  <a class="btn" href="/#contato">Quero triagem automática pro meu time de suporte ↗</a>
+  <a class="ghost" href="/case-studies/prompt-zero-shot-jogo-html.html">Ver a demonstração de zero-shot (jogo jogável) →</a>
+</div>
+
+<footer class="foot">Exercício autoral de engenharia de prompt — Eduardo Serpa.</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var text = document.getElementById('promptText');
+    if (!btn || !text) return;
+    btn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(text.innerText).then(function () {
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

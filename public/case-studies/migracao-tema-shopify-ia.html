@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe → tema Shopify em produção com um agente de IA — Eduardo Serpa</title>
+  <meta name="description" content="Case study: migração de um wireframe estático em HTML para o tema Shopify Horizon, conduzida com Claude Code via Shopify CLI + Admin GraphQL API. 421 produtos, 13 coleções, 20 artigos publicados." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./case-study.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">ES<span>.</span> / case study</span>
+  <a class="back" href="/#ia-prompt-engineering">← voltar ao portfólio</a>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Case study — de wireframe estático a loja Shopify viva, com IA</p>
+  <h1>Um wireframe em HTML virou loja Shopify de produção, guiado por prompt</h1>
+  <p class="dek">
+    A Conceito Metais tinha um <strong>wireframe estático em HTML</strong> representando o design
+    desejado. Usei um agente de IA (Claude Code) via terminal para remontar home, produto, coleção,
+    contato e blog só com seções nativas do tema Shopify Horizon — e, no caminho, diagnostiquei um
+    bug real de dado que deixava a loja inteira invisível para os clientes.
+  </p>
+  <div class="stat-strip">
+    <div class="stat"><b>421</b><span>produtos publicados na loja</span></div>
+    <div class="stat"><b>13</b><span>coleções reais publicadas</span></div>
+    <div class="stat"><b>20</b><span>artigos de blog com capa</span></div>
+    <div class="stat"><b>5</b><span>templates remontados</span></div>
+    <div class="stat"><b>1</b><span>bug crítico de produção resolvido</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">01</span>O desafio</h2>
+    <p class="lead">Migrar um design pronto para uma plataforma real, sem inventar seção nova e sem inventar conteúdo.</p>
+    <p>
+      A Conceito Metais (acessórios de acessibilidade em aço inox) já tinha o design aprovado —
+      várias páginas estáticas em HTML representando home, produto, coleção, contato e blog. O
+      trabalho não era "criar um site", era <strong>remontar esse design dentro do tema Shopify
+      Horizon</strong>, usando só os recursos nativos do tema, sem depender de seções customizadas
+      que quebrariam nas próximas atualizações do tema.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>O que o agente automatizou, na prática</h2>
+
+    <h3>Reconstrução da home com seções nativas</h3>
+    <p>Cada bloco do wireframe (hero, ofertas, prova social, B2B, coleções em destaque, depoimentos, blog, FAQ, newsletter) foi mapeado para a seção nativa mais próxima do tema Horizon — <code>hero</code>, <code>marquee</code>, <code>product-list</code>, <code>media-with-content</code>, <code>collection-list</code>, <code>featured-blog-posts</code> — reconstruindo o JSON do template inteiro à mão, validado contra o schema real de cada seção.</p>
+
+    <h3>Extração de conteúdo real — zero invenção</h3>
+    <p>O wireframe guardava fotos como base64 embutido no HTML (arquivos de 1 a 10 MB). O agente escreveu scripts para localizar as imagens por contexto, remover duplicatas por hash MD5, e converter tudo para WebP (~50% mais leve). Todo texto — headings, FAQ, termos de uso, guia técnico da norma NBR 9050 — foi extraído literalmente do wireframe, nunca reescrito ou inventado.</p>
+
+    <h3>Integração com a Admin GraphQL API</h3>
+    <p>O <code>theme push/pull</code> só mexe em arquivo de tema. Tudo que envolvia dado da loja passou por chamadas diretas à Admin API: upload de imagens (<code>stagedUploadsCreate</code> → <code>fileCreate</code>), criação de páginas institucionais (<code>pageCreate</code>), menus (<code>menuCreate</code>/<code>menuUpdate</code>).</p>
+
+    <h3>Curadoria de imagens externas com licença livre</h3>
+    <p>Para os 20 artigos de blog sem foto de capa, o agente buscou fotos coerentes por tema no Pexels, converteu para WebP e associou via <code>articleUpdate</code> — com aprovação explícita antes de gravar qualquer dado publicado.</p>
+
+    <h3>Descoberta de convenções não documentadas</h3>
+    <p>Campos de referência (<code>blog</code>, <code>collection</code>, <code>menu</code>) no JSON do tema não seguem padrão documentado — ora é a palavra <code>"all"</code>, ora é o handle, nunca o ID. Em vez de adivinhar, o agente testava uma hipótese, usava o editor visual do Shopify pra setar o valor certo, e rodava <code>theme pull</code> pra ver exatamente o que o Shopify tinha gravado. Essa técnica destravou dois bugs de conteúdo vazio.</p>
+
+    <h3>QA visual real, não validação de código</h3>
+    <p>O agente abriu o preview num navegador controlado, logou na loja, navegou e tirou screenshots reais — e assim encontrou um bug de layout genuíno (títulos brigando de espaço com os cards) que só um print revelaria.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>O bug que só apareceu porque alguém confirmou por API</h2>
+    <div class="bug"><span class="tag">Achado crítico</span>
+      <div><h4>Produtos e coleções "Ativos" com zero publicações em canal de vendas</h4>
+      <p><code>resourcePublicationsCount: 0</code> — o tema estava 100% certo, mas nada aparecia na loja porque nenhum recurso tinha sido publicado em nenhum canal de venda. Resolvido com <code>publishablePublish</code> para as coleções, e orientação explícita ao cliente para a decisão de publicar produtos em massa (ação de alto volume e baixa reversibilidade, tratada como decisão do negócio, não do agente).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Stack usada</h2>
+    <div class="table-wrap">
+      <table class="reason">
+        <tbody>
+          <tr><td>Orquestração</td><td>Claude Code (terminal, Bash/Python/Node)</td></tr>
+          <tr><td>Deploy de tema</td><td>Shopify CLI (theme push/pull/check)</td></tr>
+          <tr><td>Dados da loja</td><td>Admin GraphQL API 2024-10 (Custom App)</td></tr>
+          <tr><td>Imagem</td><td>Python + Pillow (WebP)</td></tr>
+          <tr><td>QA visual</td><td>Automação de navegador com login autenticado</td></tr>
+          <tr><td>Validação</td><td><code>theme check</code> + JSON validado antes de cada push</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>O prompt mestre usado</h2>
+    <p class="lead">Reconstruído a partir do processo real — as 7 regras não são específicas de Shopify, são específicas de "agente autônomo mexendo em dado de produção de terceiros".</p>
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <span>prompt-mestre-automacao-shopify.md</span>
+        <button class="copy-btn" id="copyBtn">Copiar</button>
+      </div>
+      <pre class="prompt-text" id="promptText">Contexto do projeto:
+Tenho um wireframe estático em HTML/CSS (pasta: {caminho_do_wireframe}) representando
+o design que quero no site. Preciso migrar esse design para o tema Shopify
+"{nome_do_tema}" (ex: Horizon) da loja "{dominio}.myshopify.com", usando
+EXCLUSIVAMENTE as seções e blocos que o tema já suporta nativamente — não crie
+seções, blocos ou apps novos, a menos que eu peça explicitamente.
+
+Acesso que você tem:
+- Shopify CLI já instalado e autenticado (theme push/pull/check).
+- Um app customizado da loja com credenciais em {caminho_do_.env}, autenticando
+  via client_credentials grant para a Admin GraphQL API. NUNCA cole essas
+  credenciais no chat — leia direto do arquivo.
+- Automação de navegador para eu poder pedir prints/QA visual reais.
+
+Regras de trabalho (siga à risca):
+1. Não invente conteúdo (textos institucionais, termos legais, especificações
+   técnicas). Extraia tudo que der do próprio wireframe. Quando faltar dado real,
+   me avise e pergunte — não preencha com placeholder plausível e siga calado.
+2. Antes de qualquer ação que crie ou mude dado real da loja — mesmo em loja de
+   teste — me avise o que vai fazer e espere eu confirmar, principalmente se for
+   em massa ou difícil de reverter.
+3. Quando o formato de um campo não for óbvio, não fique adivinhando às cegas:
+   teste uma vez, e se falhar, use a interface visual pra setar o valor certo,
+   puxe o arquivo de volta (theme pull) e generalize o padrão encontrado.
+4. Depois de qualquer mudança visual, não diga "pronto" sem ABRIR o preview de
+   verdade, tirar print, rolar a página inteira e comparar contra o wireframe.
+5. Rode o linter oficial (shopify theme check) e valide o JSON antes de cada push.
+6. Se eu pedir algo que o tema não suporta nativamente, implemente isolado em
+   arquivos próprios (assets/custom.css, custom.js, snippets dedicados) — nunca
+   edite os arquivos originais do tema.
+7. Sempre que travar numa causa-raiz ambígua, separe hipótese de configuração do
+   tema vs. hipótese de dado da loja antes de mexer em código de novo.
+
+Tarefa inicial:
+{descreva a primeira página/seção que você quer migrar}</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Por que cada regra existe</h2>
+    <div class="table-wrap">
+      <table class="reason">
+        <thead><tr><th>Regra</th><th>Por que importa</th></tr></thead>
+        <tbody>
+          <tr><td>Restrição de escopo (só nativo)</td><td>Sem isso, um agente tende a "resolver bonito" criando Liquid customizado — dependência de manutenção que ninguém pediu.</td></tr>
+          <tr><td>Zero invenção de conteúdo</td><td>Conteúdo institucional/legal errado tem custo real de confiança e compliance.</td></tr>
+          <tr><td>Confirmação antes de ação real</td><td>Sem gate humano, um agente autônomo pode publicar/apagar algo real "porque parecia o próximo passo óbvio".</td></tr>
+          <tr><td>Verificação empírica (editor + pull)</td><td>Em APIs mal documentadas, deixar o sistema mostrar a resposta certa é mais rápido e confiável do que adivinhar por tentativa.</td></tr>
+          <tr><td>Provar visualmente, não só validar sintaxe</td><td>Fecha a lacuna entre "o código está correto" e "o resultado está correto".</td></tr>
+          <tr><td>Isolar customização em arquivos próprios</td><td>Pensar em "quem mantém isso depois" evita conflito na próxima atualização do tema.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="cta">
+  <a class="btn" href="/#contato">Quero migrar meu site para Shopify assim ↗</a>
+  <a class="ghost" href="/case-studies/scraper-mercado-livre-ia.html">Ver o case do scraper de concorrentes →</a>
+</div>
+
+<footer class="foot">Conceito Metais · migração de design conduzida por Eduardo Serpa com Claude Code, via Shopify CLI + Admin GraphQL API.</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var text = document.getElementById('promptText');
+    if (!btn || !text) return;
+    btn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(text.innerText).then(function () {
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

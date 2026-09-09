@@ -4,6 +4,8 @@ const links = [
   { href: "#experiencia", label: "Experiência" },
   { href: "#projetos", label: "Projetos" },
   { href: "#automacoes", label: "Automações" },
+  { href: "#engenharia-de-prompt", label: "Eng. de Prompt" },
+  { href: "#ia-prompt-engineering", label: "Agentes de IA" },
 ];
 
 export function Nav() {

@@ -17,9 +17,9 @@ export function Projects() {
 
         <ul className="mt-10 grid border-t-4 border-sinal md:grid-cols-2 md:gap-x-10">
           {projects.map((p) => (
-            <li key={p.href} className={`border-b border-papel/25 ${p.image ? "" : "md:col-span-2"}`}>
+            <li key={p.href} className="border-b border-papel/25">
               <Reveal className="h-full">
-                <a href={p.href} target="_blank" rel="noopener" className="group flex h-full flex-col py-7">
+                <a href={p.href} target="_blank" rel="noopener" className={`group flex h-full flex-col py-7 ${p.image ? "" : "justify-center"}`}>
                   {p.image && (
                     <img
                       src={p.image}

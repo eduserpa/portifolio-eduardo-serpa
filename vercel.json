@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/case-studies/gerador-vouchers-lote-werkey.html", "destination": "/#ia-prompt-engineering", "statusCode": 301 },
+    { "source": "/case-studies/prompt-followup-vendas-sdr.html", "destination": "/#ia-prompt-engineering", "statusCode": 301 },
+    { "source": "/case-studies/prompt-triagem-atendimento-zendesk.html", "destination": "/#ia-prompt-engineering", "statusCode": 301 },
+    { "source": "/case-studies/prompt-zero-shot-jogo-html.html", "destination": "/#ia-prompt-engineering", "statusCode": 301 }
+  ]
+}

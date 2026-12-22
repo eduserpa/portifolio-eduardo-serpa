@@ -47,7 +47,7 @@ export function Hero() {
 
           <motion.p {...rise(0.2)} className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-papel/85 lg:text-[17px]">
             Cinco anos de Shopify e pós-graduação em IA pela UFPR. Desenho a arquitetura, dirijo a construção com
-            agentes de IA, testo cada etapa e opero o que coloquei no ar. Moro em Indaiatuba, SP, e estou disponível.
+            agentes de IA, testo cada etapa e opero o que coloquei no ar. Moro em Indaiatuba, SP.
           </motion.p>
 
           <motion.div {...rise(0.28)} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">

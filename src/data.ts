@@ -80,54 +80,47 @@ export const timeline = [
 export const projects = [
   {
     title: "Torqx",
+    image: "/projetos/torqx.webp",
     tag: "E-commerce",
     description:
       "Loja Shopify internacional para a Torqx Testing Equipment, distribuidora exclusiva da AW Dynamometer na América Latina.",
-    stats: ["12 anos de mercado", "5 marcas atendidas"],
     href: "https://lucerpy.com.br/projetos/torqx",
-    featured: true,
-    colSpan: 2 as const,
   },
   {
     title: "GuiaLMS",
+    image: "/projetos/guialms.webp",
     tag: "Institucional",
     description:
       "Portal de conteúdo sobre plataformas de treinamento corporativo: editorial estruturado, categorias temáticas e captura de newsletter.",
-    stats: ["6 seções de conteúdo", "Editorial que converte"],
     href: "https://lucerpy.com.br/projetos/guialms",
-    featured: true,
   },
   {
     title: "Cavent Engenharia",
+    image: "/projetos/cavent.webp",
     tag: "Institucional",
     description: "Redesign completo do site institucional focado em conversão de leads B2B.",
-    // DECIDIR (dono): só voltar se forem medidos: "+180% leads qualificados", "3x mais rápido"
-    stats: [],
     href: "https://lucerpy.com.br/projetos/cavent-engenharia",
-    featured: true,
+  },
+  {
+    title: "NK3IT",
+    image: "/projetos/nk3it.webp",
+    tag: "Institucional",
+    description: "Site institucional para empresa de infraestrutura e suporte de TI, com foco em geração de leads corporativos.",
+    href: "https://lucerpy.com.br/projetos/nk3it",
+  },
+  {
+    title: "Weaver",
+    image: "/projetos/weaver.webp",
+    tag: "E-commerce",
+    description: "E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca.",
+    href: "https://lucerpy.com.br/projetos/weaver",
   },
   {
     title: "Inventário de TI",
     tag: "App",
     description:
       "Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.",
-    stats: ["6 módulos integrados", "100% responsivo"],
     href: "https://lucerpy.com.br/projetos/inventario-ti",
-  },
-  {
-    title: "NK3IT",
-    tag: "Institucional",
-    description: "Site institucional para empresa de infraestrutura e suporte de TI, com foco em geração de leads corporativos.",
-    // DECIDIR (dono): só voltar se for medido: "+80% produtividade"
-    stats: ["21 anos de mercado"],
-    href: "https://lucerpy.com.br/projetos/nk3it",
-  },
-  {
-    title: "Weaver",
-    tag: "E-commerce",
-    description: "E-commerce de streetwear e cultura skate: shapes, apparel e sneakers com identidade forte de marca.",
-    stats: ["3 categorias integradas", "Identidade autoral"],
-    href: "https://lucerpy.com.br/projetos/weaver",
   },
 ];
 

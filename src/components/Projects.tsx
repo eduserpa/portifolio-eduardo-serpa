@@ -17,20 +17,25 @@ export function Projects() {
 
         <ul className="mt-10 grid border-t-4 border-sinal md:grid-cols-2 md:gap-x-10">
           {projects.map((p) => (
-            <li key={p.href} className="border-b border-papel/25">
+            <li key={p.href} className={`border-b border-papel/25 ${p.image ? "" : "md:col-span-2"}`}>
               <Reveal className="h-full">
                 <a href={p.href} target="_blank" rel="noopener" className="group flex h-full flex-col py-7">
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={`Tela do site ${p.title}`}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      className="mb-5 aspect-[16/10] w-full border border-papel/20 object-cover object-top"
+                    />
+                  )}
                   <span className="font-mono text-[12.5px] text-papel/70">{p.tag}</span>
                   <h3 className="expandida mt-2 flex items-start justify-between gap-4 text-[clamp(28px,3.4vw,52px)] font-black uppercase group-hover:text-sinal">
                     {p.title}
                     <ArrowUpRight className="h-7 w-7 shrink-0" />
                   </h3>
                   <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-papel/80">{p.description}</p>
-                  <p className="mt-auto flex flex-wrap gap-x-6 pt-4 font-mono text-[13px] text-sinal">
-                    {p.stats.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </p>
                 </a>
               </Reveal>
             </li>

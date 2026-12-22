@@ -26,7 +26,7 @@ export function Hero() {
         {/* Foto real em duotom: o fundo escuro do estúdio some dentro do cobalto */}
         <div className="pointer-events-none relative -mx-5 h-[40svh] sm:-mx-10 lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:mx-0 lg:h-auto lg:w-[44%]">
           <img
-            src="/eduardo.jpg"
+            src="/eduardo.webp"
             alt="Retrato de Eduardo Serpa"
             width={928}
             height={1152}

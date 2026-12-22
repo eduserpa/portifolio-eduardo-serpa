@@ -294,4 +294,14 @@ h2 { font-stretch: 112%; font-weight: 800; }
 .copy-btn:hover { border-color: #ffc933; color: #ffc933; }
 .cta a.btn, .cta a.btn:hover { background: #ffc933; color: #0d0d22; border-radius: 0; }
 .cta a.btn:hover { background: #0d0d22; color: #ffc933; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #ffc933; box-shadow: 0 0 0 6px #0d0d22; }
+.stat-strip, .grid-2 { display: flex; flex-wrap: wrap; }
+.stat { flex: 1 1 120px; }
+.grid-2 > div { flex: 1 1 220px; }
+@media (max-width: 600px) {
+  table.reason, table.reason tbody, table.reason tr, table.reason td { display: block; }
+  table.reason tr:has(th) { display: none; }
+  table.reason tr { border-bottom: 1px solid var(--line); padding: 0.7rem 0; }
+  table.reason td { border: 0; padding: 0.2rem 0; }
+  table.reason td:first-child { white-space: normal; }
+}

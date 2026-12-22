@@ -17,8 +17,8 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+  outline: 3px solid #ffc933;
+  box-shadow: 0 0 0 6px #0d0d22;
 }
 
 @media (prefers-reduced-motion: reduce) {

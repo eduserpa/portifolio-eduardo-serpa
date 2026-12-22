@@ -21,7 +21,10 @@ export function Automations() {
                   rel="noopener"
                   className="grid gap-x-8 gap-y-1.5 py-5 transition-colors hover:bg-cobalto hover:text-papel md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_110px_24px] md:items-baseline md:px-4"
                 >
-                  <h3 className="break-words font-mono text-[15px] font-medium lg:text-[17px]">{a.title}</h3>
+                  <h3 className="flex items-start justify-between gap-3 font-mono text-[15px] font-medium lg:text-[17px]">
+                    <span className="min-w-0 break-words underline underline-offset-4 md:no-underline">{a.title}</span>
+                    <ArrowUpRight className="h-5 w-5 shrink-0 md:hidden" />
+                  </h3>
                   <p className="text-[15px] leading-relaxed opacity-85">{a.description}</p>
                   <span className="font-mono text-[12.5px]">{a.tag}</span>
                   <ArrowUpRight className="hidden h-5 w-5 self-center md:block" />

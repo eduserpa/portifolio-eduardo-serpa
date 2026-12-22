@@ -77,7 +77,71 @@ export const timeline = [
   },
 ];
 
-export const projects = [
+// Fontes: cases em lucerpy.com.br/projetos, estudos em /case-studies e o README do repositório do atendimento.
+type Project = {
+  title: string;
+  tag: string;
+  image: string;
+  description: string;
+  href?: string;
+  done?: string[];
+  stack?: string;
+  studies?: { label: string; href: string }[];
+  wide?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    title: "Conceito Metais",
+    image: "/projetos/conceito-metais.webp",
+    tag: "E-commerce",
+    description:
+      "Loja de acessibilidade, torneiras e itens hospitalares. Saiu do WordPress para a Shopify com nova identidade visual.",
+    done: [
+      "Catálogo migrado pela Admin GraphQL API",
+      "Páginas redesenhadas, com a linha NBR 9050 em destaque",
+      "Pedido de cotação na página de produto e obras entregues com filtro por segmento",
+      "Endereços antigos mapeados para os novos",
+    ],
+    stack: "Shopify, tema Horizon, Shopify CLI, Admin GraphQL API",
+    href: "https://lucerpy.com.br/projetos/conceito-metais",
+    studies: [
+      { label: "Migração do catálogo", href: "/case-studies/migracao-catalogo-shopify-api.html" },
+      { label: "Migração do tema", href: "/case-studies/migracao-tema-shopify-ia.html" },
+      { label: "Monitor de concorrentes", href: "/case-studies/scraper-mercado-livre-ia.html" },
+    ],
+  },
+  {
+    title: "Loren Metais",
+    image: "/projetos/loren-metais.webp",
+    tag: "E-commerce",
+    description:
+      "Fabricante de torneiras, barras de apoio e itens hospitalares. Tema refeito sem trocar de plataforma e sem mudar nenhum endereço.",
+    done: [
+      "Do cabeçalho à página de erro, no computador e no celular",
+      "Categorias com os produtos antes do texto de SEO",
+      "Produto com compra, parcelamento e frete na mesma página",
+      "Busca que separa o que se compra no site do que é sob cotação",
+    ],
+    stack: "Loja Integrada",
+    href: "https://lucerpy.com.br/projetos/loren-metais",
+    studies: [{ label: "Monitor de concorrentes", href: "/case-studies/scraper-mercado-livre-ia.html" }],
+  },
+  {
+    title: "Atendimento por WhatsApp com IA",
+    image: "/projetos/atendimento-whatsapp.webp",
+    tag: "Conceito Metais · distribuidora de metais",
+    description:
+      "Sistema de atendimento com painel ao vivo para a equipe de vendas. Em fase de testes, ainda sem o número oficial da loja. A imagem é do modo demonstração, com dados fictícios.",
+    done: [
+      "Mensagens pela API oficial da Meta",
+      "IA responde com o catálogo e as políticas da loja, envia foto e ficha técnica e monta a cotação",
+      "Preço, prazo, estoque e reclamação vão para um vendedor",
+      "Painel com conversas ao vivo, assumir e devolver, notas, cotações e custo da IA",
+    ],
+    stack: "Cloudflare Workers, D1, Durable Objects, Vectorize, Claude Haiku, Meta Graph API, React",
+    wide: true,
+  },
   {
     title: "Torqx",
     image: "/projetos/torqx.webp",

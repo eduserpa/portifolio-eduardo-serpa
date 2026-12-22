@@ -217,46 +217,6 @@ export const aiCaseStudies = [
   },
 ];
 
-export const promptEngineeringCases = [
-  {
-    title: "Vouchers em lote, do jeito que Marketing/Atendimento usa",
-    tag: "Caso real · Werkey",
-    description:
-      "Direcionei um agente de IA a escrever o PHP de um gerador de vouchers de desconto em lote, com o desconto já aplicado no link e QR opcional, para o time de marketing e atendimento parar de gerar cupom um por um. Sem framework pesado: quem usa depois não é dev.",
-    stats: ["Manual → lote", "Link com desconto pré-aplicado", "0 código tocado pelo time"],
-    href: "/case-studies/gerador-vouchers-lote-werkey.html",
-    featured: true,
-    colSpan: 2 as const,
-  },
-  {
-    title: "Prompt que escreve follow-up de vendas sem soar genérico",
-    tag: "Demonstração autoral · Vendas",
-    description:
-      "Persona de SDR, formato de saída em XML, raciocínio separado da resposta final e few-shot com um caso-limite (lead frio). Transforma anotação crua de CRM em e-mail pronto para enviar, sem virar follow-up de prateleira.",
-    stats: ["5 técnicas de prompt aplicadas", "Caso-limite incluído", "Exercício autoral"],
-    href: "/case-studies/prompt-followup-vendas-sdr.html",
-    featured: true,
-  },
-  {
-    title: "Prompt que faz triagem de ticket e já rascunha a resposta",
-    tag: "Demonstração autoral · Atendimento",
-    description:
-      "Mesma disciplina de prompt engineering aplicada a suporte: classifica urgência/categoria do ticket e escreve a primeira resposta, com regra explícita pra nunca devolver o tom irritado do cliente.",
-    stats: ["Triagem + resposta num só prompt", "Caso-limite: reembolso urgente", "Exercício autoral"],
-    href: "/case-studies/prompt-triagem-atendimento-zendesk.html",
-    featured: true,
-  },
-  {
-    title: "Um prompt, nenhum exemplo, um jogo jogável",
-    tag: "Demonstração autoral · Zero-shot",
-    description:
-      "Zero-shot: uma instrução única, sem exemplo de entrada/saída, gerando um jogo de arcade completo em HTML5 Canvas. O prompt exato está na página, e o resultado é jogável ali mesmo, sem sair do portfólio.",
-    stats: ["0 exemplos no prompt", "1 arquivo HTML autocontido", "Jogável na página"],
-    href: "/case-studies/prompt-zero-shot-jogo-html.html",
-    featured: true,
-  },
-];
-
 export const education = {
   academic: [
     {

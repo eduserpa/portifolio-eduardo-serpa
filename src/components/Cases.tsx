@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { aiCaseStudies, promptEngineeringCases } from "@/data";
+import { aiCaseStudies } from "@/data";
 import { Heading } from "./Heading";
 
 // número grande de cada case, na mesma ordem de aiCaseStudies
@@ -52,34 +52,6 @@ export function Cases() {
           ))}
         </ol>
 
-        <div id="engenharia-de-prompt" className="pt-16">
-          <h2 className="expandida text-[clamp(24px,3vw,44px)] font-black uppercase">Engenharia de prompt</h2>
-          <p className="mt-3 max-w-[68ch] text-[16px] leading-relaxed text-tinta/80">
-            Um caso real da Werkey e três exercícios autorais: persona, formato de saída, exemplos com caso-limite e
-            raciocínio separado da resposta. O prompt completo está em cada página.
-          </p>
-          <ul className="mt-8 grid gap-x-10 border-t-4 border-tinta md:grid-cols-2">
-            {promptEngineeringCases.map((c) => (
-              <li key={c.href} className="border-b border-tinta/25">
-                <Reveal className="h-full">
-                  <a href={c.href} className="flex h-full flex-col py-6 transition-colors hover:text-cobalto">
-                    <span className="font-mono text-[12.5px]">{c.tag}</span>
-                    <h3 className="mt-2 text-[clamp(20px,1.8vw,26px)] font-extrabold leading-[1.15]">{c.title}</h3>
-                    <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed opacity-85">{c.description}</p>
-                    <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[12.5px]">
-                      {c.stats.map((s) => (
-                        <span key={s}>{s}</span>
-                      ))}
-                    </p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-bold underline decoration-2 underline-offset-4">
-                      Ver o prompt <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </a>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

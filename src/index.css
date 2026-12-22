@@ -40,3 +40,44 @@ h3 {
   background: radial-gradient(ellipse at 50% -10%, rgba(204, 236, 123, 0.05), transparent 45%),
     radial-gradient(ellipse at 100% 100%, rgba(232, 166, 89, 0.04), transparent 45%);
 }
+
+/* Redesenho: tipografia expandida, duotom e trilho de sincronização */
+.nome,
+.titulo,
+.numero {
+  font-family: Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+.nome { font-size: clamp(44px, 13.4vw, 92px); }
+@media (min-width: 1024px) { .nome { font-size: clamp(80px, 8.4vw, 136px); } }
+.titulo { font-size: clamp(30px, 7.6vw, 80px); }
+@media (min-width: 1024px) { .titulo { font-size: clamp(48px, 5vw, 80px); } }
+.numero { font-size: clamp(72px, 9vw, 144px); font-variant-numeric: tabular-nums; }
+
+.duotom {
+  filter: grayscale(1) contrast(1.3) brightness(0.98);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 82%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 24%, #000 82%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.trilho { position: relative; flex: 1; height: 2px; background: rgba(241, 242, 248, 0.25); }
+.pacote {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background: #ffc933;
+  animation: pacote 2.8s ease-in-out infinite both;
+}
+@keyframes pacote {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  45% { left: calc(100% - 10px); opacity: 1; }
+  55%, 100% { left: calc(100% - 10px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pacote { display: none; } }

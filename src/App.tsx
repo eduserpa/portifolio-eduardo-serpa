@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -7,7 +8,7 @@ import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
 import { Automations } from "./components/Automations";
 import { PromptEngineering } from "./components/PromptEngineering";
-import { AICaseStudies } from "./components/AICaseStudies";
+import { Cases } from "./components/Cases";
 import { Education } from "./components/Education";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -15,10 +16,12 @@ import { Footer } from "./components/Footer";
 export default function App() {
   return (
     <>
-      <div className="grain" />
       <Nav />
       <main>
-        <Hero />
+        <MotionConfig reducedMotion="user">
+          <Hero />
+        </MotionConfig>
+        <Cases />
         <About />
         <Manifesto />
         <Stack />
@@ -26,7 +29,6 @@ export default function App() {
         <Projects />
         <Automations />
         <PromptEngineering />
-        <AICaseStudies />
         <Education />
         <Contact />
       </main>

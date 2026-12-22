@@ -204,7 +204,7 @@ export const aiCaseStudies = [
     title: "421 produtos migrados via API, zero CSV",
     tag: "Migração de catálogo",
     description:
-      "Conduzi com um agente de IA a migração completa de um e-commerce do WooCommerce pro Shopify direto pela Admin GraphQL API: produto, variante, imagem, metafield e SEO num único passo. Idempotente, resumível — sobreviveu a uma queda de energia real no meio do processo.",
+      "Conduzi com um agente de IA a migração completa de um e-commerce do WooCommerce para o Shopify direto pela Admin GraphQL API: produto, variante, imagem, metafield e SEO num único passo. Os scripts são idempotentes e retomáveis: sobreviveram a uma queda de energia real no meio do processo.",
     stats: ["421 produtos criados", "1.983 imagens", "0 erros não recuperados"],
     href: "/case-studies/migracao-catalogo-shopify-api.html",
     featured: true,
@@ -214,7 +214,7 @@ export const aiCaseStudies = [
     title: "Wireframe virou loja Shopify em produção",
     tag: "Migração de tema",
     description:
-      "Remontei um design estático em HTML dentro de um tema Shopify real, só com seções nativas, via Shopify CLI + Admin API. No processo, o agente achou o motivo pelo qual 421 produtos ativos não apareciam pra ninguém na loja.",
+      "Remontei um design estático em HTML dentro de um tema Shopify real, só com seções nativas, via Shopify CLI + Admin API. No processo, o agente achou o motivo pelo qual 421 produtos ativos não apareciam para ninguém na loja.",
     stats: ["421 produtos publicados", "13 coleções", "1 bug crítico resolvido"],
     href: "/case-studies/migracao-tema-shopify-ia.html",
     featured: true,

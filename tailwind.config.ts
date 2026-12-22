@@ -16,8 +16,13 @@ export default {
         "text-faint": "#5c626f",
         lime: "#CCEC7B",
         amber: "#E8A659",
+        cobalto: "#2B2FD4",
+        tinta: "#0D0D22",
+        papel: "#F1F2F8",
+        sinal: "#FFC933",
       },
       fontFamily: {
+        grotesk: ["Archivo", "sans-serif"],
         display: ["Space Grotesk", "sans-serif"],
         body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],

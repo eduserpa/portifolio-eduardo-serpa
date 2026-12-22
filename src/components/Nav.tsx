@@ -1,29 +1,24 @@
 const links = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#stack", label: "Stack" },
-  { href: "#experiencia", label: "Experiência" },
+  { href: "#ia-prompt-engineering", label: "IA em produção" },
   { href: "#projetos", label: "Projetos" },
   { href: "#automacoes", label: "Automações" },
-  { href: "#engenharia-de-prompt", label: "Eng. de Prompt" },
-  { href: "#ia-prompt-engineering", label: "Agentes de IA" },
+  { href: "#engenharia-de-prompt", label: "Prompts" },
+  { href: "#experiencia", label: "Experiência" },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between border-b border-line-soft bg-bg/70 px-6 py-5 backdrop-blur-md sm:px-10">
-      <a href="#top" className="font-mono text-[15px] font-medium tracking-wide">
-        ES<span className="text-lime">.</span>
+    <header className="sticky top-0 z-50 flex h-[68px] items-center justify-between bg-tinta px-5 font-grotesk text-papel sm:px-10">
+      <a href="#top" className="inline-flex min-h-11 items-center text-[17px] font-black uppercase [font-stretch:125%]">
+        Serpa
       </a>
-      <nav className="flex items-center gap-4 text-sm text-text-dim sm:gap-8">
+      <nav aria-label="Principal" className="flex items-center gap-7 text-[14.5px] font-medium">
         {links.map((l) => (
-          <a key={l.href} href={l.href} className="hidden transition-colors hover:text-text sm:inline">
+          <a key={l.href} href={l.href} className="hidden hover:text-sinal lg:inline">
             {l.label}
           </a>
         ))}
-        <a
-          href="#contato"
-          className="rounded-full bg-lime px-4 py-2 font-semibold text-bg transition-colors hover:bg-[#d9f299]"
-        >
+        <a href="#contato" className="inline-flex min-h-11 items-center bg-sinal px-5 font-bold text-tinta hover:bg-papel">
           Contato
         </a>
       </nav>

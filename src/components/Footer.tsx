@@ -4,10 +4,10 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <span>Eduardo Serpa © 2026</span>
         <span>Indaiatuba, São Paulo, Brasil</span>
-        <a href="https://lucerpy.com.br/" target="_blank" rel="noopener" className="inline-flex items-center gap-3 whitespace-nowrap rounded-2xl bg-papel py-2 pl-2 pr-4 text-[12px] font-semibold leading-tight text-tinta/80 hover:bg-white">
-          <img src="/lucerpy.png" alt="" width={40} height={40} loading="lazy" />
+        <a href="https://lucerpy.com.br/" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap hover:text-sinal">
+          <img src="/lucerpy.png" alt="" width={24} height={24} loading="lazy" />
           <span>
-            Desenvolvido por <strong className="block text-[16px] font-extrabold text-tinta">Lucerpy</strong>
+            Desenvolvido por <strong className="font-bold">Lucerpy</strong>
           </span>
         </a>
       </div>

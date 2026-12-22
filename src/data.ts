@@ -130,9 +130,9 @@ export const projects: Project[] = [
   {
     title: "Atendimento por WhatsApp com IA",
     image: "/projetos/atendimento-whatsapp.webp",
-    tag: "Conceito Metais · distribuidora de metais",
+    tag: "Conceito Metais · representante de fábrica",
     description:
-      "Sistema de atendimento com painel ao vivo para a equipe de vendas. Em fase de testes, ainda sem o número oficial da loja. A imagem é do modo demonstração, com dados fictícios.",
+      "Sistema de atendimento com painel ao vivo para a equipe de vendas. A imagem é do modo demonstração, com dados fictícios.",
     done: [
       "Mensagens pela API oficial da Meta",
       "IA responde com o catálogo e as políticas da loja, envia foto e ficha técnica e monta a cotação",

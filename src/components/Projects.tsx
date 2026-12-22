@@ -19,17 +19,15 @@ export function Projects() {
           {projects.map((p) => (
             <li key={p.href} className="border-b border-papel/25">
               <Reveal className="h-full">
-                <a href={p.href} target="_blank" rel="noopener" className={`group flex h-full flex-col py-7 ${p.image ? "" : "justify-center"}`}>
-                  {p.image && (
-                    <img
-                      src={p.image}
-                      alt={`Tela do site ${p.title}`}
-                      width={960}
-                      height={600}
-                      loading="lazy"
-                      className="mb-5 aspect-[16/10] w-full border border-papel/20 object-cover object-top"
-                    />
-                  )}
+                <a href={p.href} target="_blank" rel="noopener" className="group flex h-full flex-col py-7">
+                  <img
+                    src={p.image}
+                    alt={`Tela do projeto ${p.title}`}
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    className="mb-5 aspect-[16/10] w-full border border-papel/20 object-cover object-top"
+                  />
                   <span className="font-mono text-[12.5px] text-papel/70">{p.tag}</span>
                   <h3 className="expandida mt-2 flex items-start justify-between gap-4 text-[clamp(28px,3.4vw,52px)] font-black uppercase group-hover:text-sinal">
                     {p.title}

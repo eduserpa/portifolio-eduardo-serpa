@@ -117,9 +117,10 @@ export const projects = [
   },
   {
     title: "Inventário de TI",
+    image: "/projetos/inventario.webp",
     tag: "App",
     description:
-      "Exercício autoral: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.",
+      "Feito em dupla com Lucas Pereira: dashboard para controle de ativos de TI em tempo real, com gestão de colaboradores, kits de boas-vindas e devoluções.",
     href: "https://lucerpy.com.br/projetos/inventario-ti",
   },
 ];

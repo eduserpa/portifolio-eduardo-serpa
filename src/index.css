@@ -4,21 +4,21 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 68px;
 }
 
 body {
-  @apply bg-bg text-text font-body antialiased;
-}
-
-h1,
-h2,
-h3 {
-  @apply font-display tracking-tight;
+  @apply bg-tinta font-sans text-papel antialiased;
 }
 
 ::selection {
-  background: #ccec7b;
-  color: #0c0d11;
+  background: #ffc933;
+  color: #0d0d22;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,20 +32,11 @@ h3 {
   }
 }
 
-.grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  background: radial-gradient(ellipse at 50% -10%, rgba(204, 236, 123, 0.05), transparent 45%),
-    radial-gradient(ellipse at 100% 100%, rgba(232, 166, 89, 0.04), transparent 45%);
-}
-
 /* Redesenho: tipografia expandida, duotom e trilho de sincronização */
+.expandida,
 .nome,
 .titulo,
 .numero {
-  font-family: Archivo, sans-serif;
   font-stretch: 125%;
   letter-spacing: -0.025em;
   line-height: 0.9;

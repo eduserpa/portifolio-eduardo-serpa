@@ -1,38 +1,31 @@
 import { MotionConfig } from "framer-motion";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Manifesto } from "./components/Manifesto";
-import { Stack } from "./components/Stack";
-import { Experience } from "./components/Experience";
+import { Cases } from "./components/Cases";
 import { Projects } from "./components/Projects";
 import { Automations } from "./components/Automations";
-import { PromptEngineering } from "./components/PromptEngineering";
-import { Cases } from "./components/Cases";
-import { Education } from "./components/Education";
+import { Experience } from "./components/Experience";
+import { Stack } from "./components/Stack";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-sinal focus:px-4 focus:py-3 focus:font-bold focus:text-tinta">
+        Pular para o conteúdo
+      </a>
       <Nav />
-      <main>
-        <MotionConfig reducedMotion="user">
-          <Hero />
-        </MotionConfig>
+      <main id="conteudo">
+        <Hero />
         <Cases />
-        <About />
-        <Manifesto />
-        <Stack />
-        <Experience />
         <Projects />
         <Automations />
-        <PromptEngineering />
-        <Education />
+        <Experience />
+        <Stack />
         <Contact />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

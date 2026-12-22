@@ -1,54 +1,40 @@
-import { Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Heading } from "./Heading";
 import { Reveal } from "./Reveal";
-import { BentoGrid, type BentoItem } from "./ui/bento-grid";
 import { automations } from "@/data";
 
 export function Automations() {
-  const items: BentoItem[] = automations.map((a) => ({
-    title: a.title,
-    description: a.description,
-    tag: a.tag,
-    href: a.href,
-    featured: a.featured,
-    colSpan: a.colSpan,
-    chrome: "terminal",
-    icon: <Terminal className="h-[18px] w-[18px] stroke-[1.5]" />,
-  }));
-
   return (
-    <section id="automacoes" className="mx-auto max-w-[1120px] border-t border-line-soft px-6 py-24 sm:px-10">
-      <Reveal>
-        <span className="font-mono text-[13px] uppercase tracking-[0.12em] text-amber">05 / Automações</span>
-        <h2 className="mt-2.5 max-w-[720px] text-[clamp(26px,3.4vw,38px)] font-semibold">
-          Integrações e automações que publiquei em código aberto.
-        </h2>
-        <p className="mt-3.5 max-w-[720px] text-[15px] text-text-dim">
-          Ferramentas que construí para resolver dores reais de operação: Shopify, TalentLMS, ActiveCampaign e
-          SharePoint conversando entre si. Código no{" "}
-          <a
-            href="https://github.com/eduserpa"
-            target="_blank"
-            rel="noopener"
-            className="border-b border-amber/40 text-amber hover:border-lime hover:text-lime"
-          >
-            GitHub
-          </a>
-          .
-        </p>
-      </Reveal>
+    <section id="automacoes" className="bg-papel px-5 py-16 text-tinta sm:px-10 lg:py-24">
+      <div className="mx-auto max-w-[1480px]">
+        <Heading title="Automações">
+          Código aberto que resolve dor de operação: Shopify, TalentLMS, ActiveCampaign e SharePoint conversando entre si.
+        </Heading>
 
-      <Reveal delay={0.1} className="mt-10">
-        <BentoGrid items={items} />
-      </Reveal>
+        <ul className="mt-10 border-t-4 border-tinta">
+          {automations.map((a) => (
+            <li key={a.href} className="border-b border-tinta/25">
+              <Reveal>
+                <a
+                  href={a.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="grid gap-x-8 gap-y-1.5 py-5 transition-colors hover:bg-cobalto hover:text-papel md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_110px_24px] md:items-baseline md:px-4"
+                >
+                  <h3 className="break-words font-mono text-[15px] font-medium lg:text-[17px]">{a.title}</h3>
+                  <p className="text-[15px] leading-relaxed opacity-85">{a.description}</p>
+                  <span className="font-mono text-[12.5px]">{a.tag}</span>
+                  <ArrowUpRight className="hidden h-5 w-5 self-center md:block" />
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
 
-      <a
-        href="https://github.com/eduserpa?tab=repositories"
-        target="_blank"
-        rel="noopener"
-        className="mt-9 inline-block border-b border-lime/40 font-mono text-sm text-lime hover:border-white hover:text-white"
-      >
-        Ver todos os repositórios no GitHub ↗
-      </a>
+        <a href="https://github.com/eduserpa?tab=repositories" target="_blank" rel="noopener" className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-bold underline decoration-2 underline-offset-4 hover:text-cobalto">
+          Ver todos os repositórios no GitHub <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
     </section>
   );
 }

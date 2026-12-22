@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prompt de follow-up de vendas com persona e CoT — Eduardo Serpa</title>
+  <title>Prompt de follow-up de vendas com persona e CoT | Eduardo Serpa</title>
   <meta name="description" content="Demonstração autoral de engenharia de prompt: persona de SDR, formato estruturado, few-shot com caso-limite e chain-of-thought separado, pra transformar anotação de CRM em follow-up de vendas pronto pra enviar." />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./case-study.css" />
 </head>
 <body>
@@ -19,10 +19,10 @@
 </div>
 
 <header class="hero">
-  <p class="eyebrow">Demonstração autoral de skill — engenharia de prompt aplicada a Vendas</p>
+  <p class="eyebrow">Demonstração autoral de skill: engenharia de prompt aplicada a Vendas</p>
   <h1>Um prompt que escreve follow-up de vendas sem soar genérico</h1>
   <p class="dek">
-    <strong>Não é case de cliente — é exercício autoral</strong>, construído pra mostrar a técnica
+    <strong>Não é case de cliente, é exercício autoral</strong>, construído pra mostrar a técnica
     de prompt engineering na prática numa tarefa real e comum de time de vendas: transformar
     anotação crua de CRM num e-mail de follow-up pronto pra enviar, com tom adequado à
     temperatura real do lead.
@@ -31,7 +31,7 @@
     <div class="stat"><b>5</b><span>técnicas de prompt engineering aplicadas</span></div>
     <div class="stat"><b>2</b><span>exemplos no prompt, incl. 1 caso-limite (lead frio)</span></div>
     <div class="stat"><b>2</b><span>tags de saída: raciocínio interno vs. e-mail final</span></div>
-    <div class="stat"><b>0</b><span>cliente real — exercício autoral</span></div>
+    <div class="stat"><b>0</b><span>cliente real, exercício autoral</span></div>
   </div>
 </header>
 
@@ -39,19 +39,19 @@
 
   <section>
     <h2><span class="n">01</span>O problema que o prompt resolve</h2>
-    <p class="lead">Um SDR recebe uma anotação crua do CRM e precisa escrever follow-up rápido, mas o tom certo depende da temperatura do lead — e isso não dá pra ignorar.</p>
+    <p class="lead">Um SDR recebe uma anotação crua do CRM e precisa escrever follow-up rápido, mas o tom certo depende da temperatura do lead, e isso não dá pra ignorar.</p>
     <p>
       Um follow-up genérico ("Passando aqui pra saber se você viu meu e-mail anterior...") funciona
       mal em qualquer temperatura: insiste demais num lead frio e soa raso demais num lead quente
       que já deu sinal concreto de compra. O prompt abaixo resolve isso separando análise de
-      temperatura da escrita do e-mail, e mostrando ao modelo — via exemplo, não instrução vaga —
+      temperatura da escrita do e-mail, e mostrando ao modelo, via exemplo, não instrução vaga,
       como cada caso deve soar diferente.
     </p>
   </section>
 
   <section>
     <h2><span class="n">02</span>O prompt completo</h2>
-    <p class="lead">Persona, formato de saída em XML, regras em framing positivo, e dois exemplos — um lead quente, um caso-limite de lead frio/sumido.</p>
+    <p class="lead">Persona, formato de saída em XML, regras em framing positivo, e dois exemplos, um lead quente, um caso-limite de lead frio/sumido.</p>
     <div class="prompt-block">
       <div class="prompt-head">
         <span>prompt-followup-vendas-sdr.md</span>
@@ -59,7 +59,7 @@
       </div>
       <pre class="prompt-text" id="promptText">&lt;persona&gt;
 Você é um SDR (Sales Development Rep) sênior, especialista em follow-up de vendas B2B para
-o setor de [SETOR DO CLIENTE]. Seu tom é direto, humano e nunca robótico — cada e-mail deve
+o setor de [SETOR DO CLIENTE]. Seu tom é direto, humano e nunca robótico, cada e-mail deve
 parecer escrito por uma pessoa que realmente acompanhou aquele negócio.
 &lt;/persona&gt;
 
@@ -85,22 +85,22 @@ Corpo: [corpo do e-mail, 3-5 frases, sem enrolação]
 CTA: [uma call-to-action clara e de baixo atrito]
 &lt;/email&gt;
 
-A tag &lt;analise&gt; é seu raciocínio interno — nunca é enviada ao lead. Só o conteúdo
+A tag &lt;analise&gt; é seu raciocínio interno, nunca é enviada ao lead. Só o conteúdo
 dentro de &lt;email&gt; deve ser copiado e enviado. Sempre preencha as duas tags, nessa ordem.
 &lt;/formato_de_saida&gt;
 
 &lt;regras&gt;
 1. Sempre baseie o e-mail em um fato específico da anotação (produto discutido, objeção
-   levantada, prazo mencionado) — nunca escreva um follow-up genérico que serviria pra
+   levantada, prazo mencionado), nunca escreva um follow-up genérico que serviria pra
    qualquer lead.
 2. Para lead frio/sumido, sempre ofereça uma saída de baixo atrito (ex: "responde só um
    sim ou não") em vez de insistir no mesmo pedido de reunião.
-3. Sempre mantenha o corpo do e-mail com no máximo 5 frases — CTA sempre em frase separada.
+3. Sempre mantenha o corpo do e-mail com no máximo 5 frases, CTA sempre em frase separada.
 4. Sempre escreva o assunto com o contexto real do negócio, nunca genérico como "Follow-up".
 &lt;/regras&gt;
 
 &lt;exemplos&gt;
-Exemplo 1 — lead quente:
+Exemplo 1: lead quente:
 Anotação do CRM: "Cliente pediu proposta ontem, disse que decide até sexta. Perguntou se
 dá pra incluir treinamento da equipe no pacote."
 
@@ -111,11 +111,11 @@ Tom a usar: direto, confiante, sem pressionar mas reforçando o prazo que o pró
 &lt;/analise&gt;
 &lt;email&gt;
 Assunto: Treinamento incluso + prazo de sexta
-Corpo: Oi [Nome], inclui o treinamento da equipe na proposta como você pediu — já deve ter chegado no seu e-mail. Fico à disposição pra qualquer ajuste antes de sexta. Consegue me confirmar se ficou dentro do que você esperava?
+Corpo: Oi [Nome], inclui o treinamento da equipe na proposta como você pediu, já deve ter chegado no seu e-mail. Fico à disposição pra qualquer ajuste antes de sexta. Consegue me confirmar se ficou dentro do que você esperava?
 CTA: Bate um call de 10 min amanhã pra fechar os detalhes?
 &lt;/email&gt;
 
-Exemplo 2 — lead frio/sumido (caso-limite):
+Exemplo 2: lead frio/sumido (caso-limite):
 Anotação do CRM: "Última resposta foi há 18 dias. Antes disso demonstrou interesse mas
 parou de responder depois que mandei a proposta."
 
@@ -126,7 +126,7 @@ Tom a usar: leve, sem cobrança, dando uma saída fácil pro lead responder ou e
 &lt;/analise&gt;
 &lt;email&gt;
 Assunto: Ainda faz sentido pra você, [Nome]?
-Corpo: Oi [Nome], sei que a rotina aperta — passando só pra confirmar se ainda faz sentido pra vocês avançar com [PRODUTO/SERVIÇO]. Se não for prioridade agora, sem problema nenhum, é só me avisar.
+Corpo: Oi [Nome], sei que a rotina aperta, passando só pra confirmar se ainda faz sentido pra vocês avançar com [PRODUTO/SERVIÇO]. Se não for prioridade agora, sem problema nenhum, é só me avisar.
 CTA: Responde só um "sim, ainda quero" ou "não, obrigado" que eu já ajusto por aqui.
 &lt;/email&gt;
 &lt;/exemplos&gt;
@@ -144,11 +144,11 @@ Agora analise a anotação abaixo e gere a saída no formato definido:
         <thead><tr><th>Técnica</th><th>Onde aparece</th><th>Por que importa</th></tr></thead>
         <tbody>
           <tr><td>Persona</td><td>Tag <code>&lt;persona&gt;</code></td><td>Define domínio e tom antes de qualquer instrução de tarefa.</td></tr>
-          <tr><td>Formato estruturado</td><td>Tag <code>&lt;formato_de_saida&gt;</code></td><td>Garante saída sempre no mesmo formato, parseável e colável — nunca texto solto e inconsistente.</td></tr>
+          <tr><td>Formato estruturado</td><td>Tag <code>&lt;formato_de_saida&gt;</code></td><td>Garante saída sempre no mesmo formato, parseável e colável, nunca texto solto e inconsistente.</td></tr>
           <tr><td>Chain-of-Thought separado</td><td><code>&lt;analise&gt;</code> vs. <code>&lt;email&gt;</code></td><td>Força o modelo a raciocinar sobre temperatura do lead sem deixar esse raciocínio vazar pro e-mail enviado.</td></tr>
           <tr><td>Few-shot com caso-limite</td><td>Bloco <code>&lt;exemplos&gt;</code> (lead quente + lead frio)</td><td>Sem o exemplo de lead frio, o modelo tende a escrever o mesmo follow-up de "check-in" pra qualquer situação.</td></tr>
-          <tr><td>Framing positivo</td><td>Regra 2 ("sempre ofereça... em vez de insistir")</td><td>Diz o que fazer no lugar do comportamento indesejado — reduz ambiguidade de interpretação.</td></tr>
-          <tr><td>Placeholder reutilizável</td><td><code>{{ANOTACAO_CRUA_DO_CRM}}</code></td><td>Prompt genérico, plugável em qualquer anotação de CRM — não hardcoded pra 1 lead só.</td></tr>
+          <tr><td>Framing positivo</td><td>Regra 2 ("sempre ofereça... em vez de insistir")</td><td>Diz o que fazer no lugar do comportamento indesejado, reduz ambiguidade de interpretação.</td></tr>
+          <tr><td>Placeholder reutilizável</td><td><code>{{ANOTACAO_CRUA_DO_CRM}}</code></td><td>Prompt genérico, plugável em qualquer anotação de CRM, não hardcoded pra 1 lead só.</td></tr>
         </tbody>
       </table>
     </div>
@@ -159,7 +159,7 @@ Agora analise a anotação abaixo e gere a saída no formato definido:
     <p>
       A primeira versão não tinha exemplo nenhum (zero-shot) e o modelo devolvia sempre o mesmo
       tom de "check-in" educado, ignorando se o lead estava quente ou sumido há 18 dias. Adicionar
-      o par de exemplos — principalmente o caso-limite do lead frio — foi o que corrigiu isso. A
+      o par de exemplos, principalmente o caso-limite do lead frio, foi o que corrigiu isso. A
       segunda versão não separava raciocínio de resposta: o modelo às vezes escrevia "Como você
       está frio há um tempo, vou..." dentro do próprio corpo do e-mail, que é exatamente o tipo de
       frase que nunca deveria chegar ao lead. Separar em <code>&lt;analise&gt;</code> e
@@ -174,7 +174,7 @@ Agora analise a anotação abaixo e gere a saída no formato definido:
   <a class="ghost" href="/case-studies/prompt-triagem-atendimento-zendesk.html">Ver a demonstração de prompt pra Atendimento →</a>
 </div>
 
-<footer class="foot">Exercício autoral de engenharia de prompt — Eduardo Serpa.</footer>
+<footer class="foot">Exercício autoral de engenharia de prompt | Eduardo Serpa.</footer>
 
 <script>
   (function () {

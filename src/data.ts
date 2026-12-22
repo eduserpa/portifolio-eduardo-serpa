@@ -49,21 +49,6 @@ export const stackGroups = [
   },
 ];
 
-export const stackTicker = [
-  "Shopify",
-  "TypeScript",
-  "Node.js",
-  "Fastify",
-  "React",
-  "PostgreSQL",
-  "Python",
-  "Blender",
-  "Docker",
-  "ActiveCampaign",
-  "FreeCAD",
-  "SDXL",
-];
-
 export const timeline = [
   {
     when: "jan 2026 a hoje",
@@ -116,7 +101,8 @@ export const projects = [
     title: "Cavent Engenharia",
     tag: "Institucional",
     description: "Redesign completo do site institucional focado em conversão de leads B2B.",
-    stats: ["+180% leads qualificados", "3x mais rápido"],
+    // DECIDIR (dono): só voltar se forem medidos: "+180% leads qualificados", "3x mais rápido"
+    stats: [],
     href: "https://lucerpy.com.br/projetos/cavent-engenharia",
     featured: true,
   },
@@ -132,7 +118,8 @@ export const projects = [
     title: "NK3IT",
     tag: "Institucional",
     description: "Site institucional para empresa de infraestrutura e suporte de TI, com foco em geração de leads corporativos.",
-    stats: ["21 anos de mercado", "+80% produtividade"],
+    // DECIDIR (dono): só voltar se for medido: "+80% produtividade"
+    stats: ["21 anos de mercado"],
     href: "https://lucerpy.com.br/projetos/nk3it",
   },
   {
@@ -176,7 +163,7 @@ export const automations = [
     title: "voucher-generator-hub",
     tag: "Automação",
     description:
-      "Gera vouchers de desconto Shopify em lote — link já com o desconto aplicado + QR opcional — pra times de marketing e atendimento que antes geravam um por um, na mão. Código PHP escrito com apoio de IA; versão atual também lê catálogo do SharePoint, com trilha de auditoria.",
+      "Gera vouchers de desconto Shopify em lote, com o desconto já aplicado no link e QR opcional, para times de marketing e atendimento que antes geravam um por um, na mão. Código PHP escrito com apoio de IA; versão atual também lê catálogo do SharePoint, com trilha de auditoria.",
     href: "https://github.com/eduserpa/voucher-generator-hub",
   },
   {
@@ -235,7 +222,7 @@ export const promptEngineeringCases = [
     title: "Vouchers em lote, do jeito que Marketing/Atendimento usa",
     tag: "Caso real · Werkey",
     description:
-      "Direcionei um agente de IA a escrever o PHP de um gerador de vouchers de desconto em lote — link já com o desconto aplicado, QR opcional — pra tirar o time de marketing/atendimento da tela de gerar cupom um por um. Sem framework pesado: quem usa depois não é dev.",
+      "Direcionei um agente de IA a escrever o PHP de um gerador de vouchers de desconto em lote, com o desconto já aplicado no link e QR opcional, para o time de marketing e atendimento parar de gerar cupom um por um. Sem framework pesado: quem usa depois não é dev.",
     stats: ["Manual → lote", "Link com desconto pré-aplicado", "0 código tocado pelo time"],
     href: "/case-studies/gerador-vouchers-lote-werkey.html",
     featured: true,
@@ -245,7 +232,7 @@ export const promptEngineeringCases = [
     title: "Prompt que escreve follow-up de vendas sem soar genérico",
     tag: "Demonstração autoral · Vendas",
     description:
-      "Persona de SDR, formato de saída em XML, raciocínio separado da resposta final e few-shot com um caso-limite (lead frio) — pra transformar anotação crua de CRM em e-mail pronto pra enviar, sem virar follow-up de prateleira.",
+      "Persona de SDR, formato de saída em XML, raciocínio separado da resposta final e few-shot com um caso-limite (lead frio). Transforma anotação crua de CRM em e-mail pronto para enviar, sem virar follow-up de prateleira.",
     stats: ["5 técnicas de prompt aplicadas", "Caso-limite incluído", "Exercício autoral"],
     href: "/case-studies/prompt-followup-vendas-sdr.html",
     featured: true,
@@ -263,7 +250,7 @@ export const promptEngineeringCases = [
     title: "Um prompt, nenhum exemplo, um jogo jogável",
     tag: "Demonstração autoral · Zero-shot",
     description:
-      "Zero-shot: uma instrução única, sem exemplo de entrada/saída, gerando um jogo de arcade completo em HTML5 Canvas. O prompt exato está na página — e o resultado é jogável ali mesmo, sem sair do portfólio.",
+      "Zero-shot: uma instrução única, sem exemplo de entrada/saída, gerando um jogo de arcade completo em HTML5 Canvas. O prompt exato está na página, e o resultado é jogável ali mesmo, sem sair do portfólio.",
     stats: ["0 exemplos no prompt", "1 arquivo HTML autocontido", "Jogável na página"],
     href: "/case-studies/prompt-zero-shot-jogo-html.html",
     featured: true,

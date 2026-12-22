@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scraper de inteligência competitiva com IA (Playwright) — Eduardo Serpa</title>
+  <title>Scraper de inteligência competitiva com IA (Playwright) | Eduardo Serpa</title>
   <meta name="description" content="Case study: scraper de monitoramento de concorrentes no Mercado Livre, construído com Claude Code + Playwright. Navegação humanizada, 5 bugs de extração corrigidos rodando contra o site real." />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./case-study.css" />
 </head>
 <body>
@@ -19,7 +19,7 @@
 </div>
 
 <header class="hero">
-  <p class="eyebrow">Case study — inteligência competitiva com agente de IA</p>
+  <p class="eyebrow">Case study: inteligência competitiva com agente de IA</p>
   <h1>Um scraper que sobrevive ao anti-bot, guiado por prompt de engenharia</h1>
   <p class="dek">
     A Conceito Metais/Lorenmetais/JP Metais precisava monitorar preço, avaliação e frete dos
@@ -46,7 +46,7 @@
       Preço, avaliação e condição de frete de cada concorrente direto no Mercado Livre precisavam
       alimentar decisão de precificação. O objetivo: um scraper que buscasse produtos, filtrasse
       automaticamente os próprios anúncios da empresa, extraísse dados de reputação e preço, e
-      resistisse ao bloqueio anti-bot — sem depender de serviço pago de terceiros.
+      resistisse ao bloqueio anti-bot, sem depender de serviço pago de terceiros.
     </p>
   </section>
 
@@ -57,14 +57,14 @@
       verdade. Em vez de aplicar uma correção genérica, o agente leu o código e apontou causas
       específicas: User-Agent trocado a cada requisição <em>dentro da mesma sessão</em> (nenhum
       navegador real faz isso), nenhuma visita de "aquecimento" antes da busca, e nenhuma detecção
-      de página de bloqueio — o script tratava captcha como sucesso.
+      de página de bloqueio, o script tratava captcha como sucesso.
     </p>
   </section>
 
   <section>
     <h2><span class="n">03</span>Reescrita com navegação humanizada</h2>
     <div class="grid-2">
-      <div><h4>Sessão persistente</h4><p><code>launch_persistent_context</code> — cookies sobrevivem entre execuções, como um usuário recorrente.</p></div>
+      <div><h4>Sessão persistente</h4><p><code>launch_persistent_context</code>, cookies sobrevivem entre execuções, como um usuário recorrente.</p></div>
       <div><h4>Anti-detecção injetada</h4><p><code>navigator.webdriver</code>, plugins, languages e chrome.runtime mascarados antes de qualquer JS da página.</p></div>
       <div><h4>Aquecimento de sessão</h4><p>Visita à home do site antes de qualquer busca.</p></div>
       <div><h4>Comportamento humano</h4><p>Scroll gradual, mouse aleatório, pausas com tempo variável.</p></div>
@@ -74,7 +74,7 @@
 
   <section>
     <h2><span class="n">04</span>5 bugs reais, um por vez, rodando contra o site</h2>
-    <p class="lead">Nenhum apareceria só lendo código — cada um exigiu rodar, olhar o resultado real, e desconfiar de um dado "estranho demais".</p>
+    <p class="lead">Nenhum apareceria só lendo código, cada um exigiu rodar, olhar o resultado real, e desconfiar de um dado "estranho demais".</p>
 
     <div class="bug"><span class="tag">Bug</span>
       <div><h4>Links de produto errados</h4>
@@ -82,7 +82,7 @@
     </div>
     <div class="bug"><span class="tag">Bug</span>
       <div><h4>Concorrente vs. anúncio próprio</h4>
-      <p>A primeira leitura misturava os próprios anúncios da marca com concorrentes de verdade. Corrigido com lista de marcas próprias checada no título e no vendedor — regra de negócio que só o cliente sabia.</p></div>
+      <p>A primeira leitura misturava os próprios anúncios da marca com concorrentes de verdade. Corrigido com lista de marcas próprias checada no título e no vendedor, regra de negócio que só o cliente sabia.</p></div>
     </div>
     <div class="bug"><span class="tag">Bug</span>
       <div><h4>Campo "vendedor" em branco na maioria dos resultados</h4>
@@ -115,7 +115,7 @@
 
   <section>
     <h2><span class="n">06</span>O prompt mestre usado</h2>
-    <p class="lead">O gate de "ceticismo de dado" foi o que pegou os bugs de campo sempre igual — sem essa instrução, o padrão natural de um agente é aceitar o primeiro resultado sintaticamente válido.</p>
+    <p class="lead">O gate de "ceticismo de dado" foi o que pegou os bugs de campo sempre igual, sem essa instrução, o padrão natural de um agente é aceitar o primeiro resultado sintaticamente válido.</p>
     <div class="prompt-block">
       <div class="prompt-head">
         <span>prompt-mestre-scraper-concorrentes.md</span>
@@ -127,11 +127,11 @@ avaliações, frete, imagens} de concorrentes de {o_que_você_vende}. O objetivo
 é {objetivo_de_negócio}, exportado em {formato_de_saída: Excel/CSV/JSON}.
 
 Contexto de negócio (não dá pra inferir do site, preciso te dizer):
-- As marcas/vendedores {lista_de_marcas_próprias} são NOSSAS — nunca devem aparecer
+- As marcas/vendedores {lista_de_marcas_próprias} são NOSSAS, nunca devem aparecer
   como concorrentes no resultado final, mesmo que apareçam na busca.
 
 Restrições técnicas:
-- O site tem proteção anti-bot. Não quero só headers aleatórios — quero navegação
+- O site tem proteção anti-bot. Não quero só headers aleatórios, quero navegação
   humanizada de verdade: sessão persistente entre execuções, scroll e mouse com
   padrão humano, delays variáveis, e detecção explícita de páginas de bloqueio
   (nunca tratar como sucesso e seguir como se o dado fosse válido).
@@ -139,16 +139,16 @@ Restrições técnicas:
   atual da página. Não assuma que a estrutura é a mesma de exemplos genéricos.
 - Rode em lotes pequenos primeiro (5-10 itens) e me mostre a saída real, linha por
   linha, antes de escalar para o volume completo.
-- Se algum campo parecer suspeito — um valor igual pra todos, um campo vazio na
-  maioria das linhas — pare e investigue a causa raiz do seletor antes de aceitar
+- Se algum campo parecer suspeito, um valor igual pra todos, um campo vazio na
+  maioria das linhas, pare e investigue a causa raiz do seletor antes de aceitar
   o dado. Geralmente é escopo errado (pegando outro elemento da página), não
   ausência do dado.
 
 Processo esperado:
-1. Leia a estrutura atual da página alvo abrindo-a de verdade — não assuma.
+1. Leia a estrutura atual da página alvo abrindo-a de verdade, não assuma.
 2. Escreva a primeira versão: extração de dados + navegação humanizada.
 3. Rode um teste pequeno contra o site real.
-4. Leia a saída comigo, linha por linha — aponte qualquer dado suspeito antes de
+4. Leia a saída comigo, linha por linha, aponte qualquer dado suspeito antes de
    eu perguntar.
 5. Corrija, rode de novo, e só então escale para o volume completo.
 6. Consolide tudo em {formato_de_saída} com {regra_de_agrupamento}.
@@ -163,7 +163,7 @@ Formato de saída: {liste as colunas exatas que você quer}</pre>
       <table class="reason">
         <thead><tr><th>Regra</th><th>Por que importa</th></tr></thead>
         <tbody>
-          <tr><td>Injeção de contexto de negócio</td><td>Nenhum modelo sabe sozinho quais marcas são da própria empresa — sem essa linha, o relatório mistura você com seus concorrentes.</td></tr>
+          <tr><td>Injeção de contexto de negócio</td><td>Nenhum modelo sabe sozinho quais marcas são da própria empresa, sem essa linha, o relatório mistura você com seus concorrentes.</td></tr>
           <tr><td>Navegação humanizada nomeada</td><td>Pedir só "evite bloqueio" gera solução superficial; nomear o mecanismo força implementação real.</td></tr>
           <tr><td>Validar estrutura real antes de codar</td><td>Sites mudam HTML constantemente; um seletor "plausível" sem checagem é a causa mais comum de dado errado silencioso.</td></tr>
           <tr><td>Lotes pequenos antes de escalar</td><td>Cada bug encontrado neste projeto só apareceu olhando resultado real pequeno.</td></tr>

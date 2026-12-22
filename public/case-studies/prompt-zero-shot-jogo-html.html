@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-shot prompting: um prompt, um jogo funcional — Eduardo Serpa</title>
+  <title>Zero-shot prompting: um prompt, um jogo funcional | Eduardo Serpa</title>
   <meta name="description" content="Demonstração autoral de zero-shot prompting: um único prompt, sem nenhum exemplo, gerando um jogo HTML5 Canvas completo e jogável. Prompt exato incluído, jogável na própria página." />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./case-study.css" />
   <style>
     .game-wrap {
@@ -25,7 +25,7 @@
       width: 100%;
       max-width: 640px;
       height: auto;
-      background: #0a0b0e;
+      background: #0d0d22;
       border: 1px solid var(--line);
       border-radius: 10px;
       touch-action: none;
@@ -45,7 +45,7 @@
       font-size: 0.95rem;
       font-weight: 600;
       background: var(--lime);
-      color: #0c0d11;
+      color: #f1f2f8;
       border: none;
       border-radius: 100px;
       padding: 0.65rem 1.6rem;
@@ -78,12 +78,12 @@
 </div>
 
 <header class="hero">
-  <p class="eyebrow">Demonstração autoral — zero-shot prompting</p>
+  <p class="eyebrow">Demonstração autoral: zero-shot prompting</p>
   <h1>Um prompt, nenhum exemplo, um jogo jogável</h1>
   <p class="dek">
-    <strong>Não é case de cliente — é exercício autoral.</strong> Zero-shot é dar a tarefa direto,
+    <strong>Não é case de cliente, é exercício autoral.</strong> Zero-shot é dar a tarefa direto,
     sem exemplo de entrada/saída, e confiar que uma instrução bem especificada (objetivo, regras,
-    formato de entrega, restrições visuais) é suficiente pra tarefas que o modelo já domina bem —
+    formato de entrega, restrições visuais) é suficiente pra tarefas que o modelo já domina bem,
     como um jogo de arcade clássico em HTML5 Canvas. O prompt abaixo é o texto exato dado, uma
     única vez, sem iteração de exemplo. O resultado está jogável nesta mesma página.
   </p>
@@ -98,20 +98,20 @@
 
   <section>
     <h2><span class="n">01</span>Por que zero-shot funciona aqui (e nem sempre funciona)</h2>
-    <p class="lead">Zero-shot é a aposta certa quando a tarefa é comum o suficiente pra não precisar de exemplo — não quando você só está com preguiça de escrever um.</p>
+    <p class="lead">Zero-shot é a aposta certa quando a tarefa é comum o suficiente pra não precisar de exemplo, não quando você só está com preguiça de escrever um.</p>
     <p>
       Nas outras duas demonstrações desta seção (follow-up de vendas e triagem de atendimento), o
       few-shot foi indispensável: sem exemplo de caso-limite, o modelo devolvia sempre o mesmo tom
-      genérico. Aqui é o oposto — "jogo de nave desviando de asteroide em Canvas" é um padrão tão
+      genérico. Aqui é o oposto, "jogo de nave desviando de asteroide em Canvas" é um padrão tão
       bem conhecido que a instrução, se for específica o bastante (regras de jogo, formato de
       entrega, restrição visual), já carrega informação suficiente. Dar exemplo aqui seria
       redundante. Saber <strong>quando não precisa de few-shot</strong> também é engenharia de
-      prompt — não só empilhar técnica por empilhar.
+      prompt, não só empilhar técnica por empilhar.
     </p>
   </section>
 
   <section>
-    <h2><span class="n">02</span>O prompt exato — zero-shot, sem exemplos</h2>
+    <h2><span class="n">02</span>O prompt exato: zero-shot, sem exemplos</h2>
     <div class="prompt-block">
       <div class="prompt-head">
         <span>prompt-zero-shot-jogo.md</span>
@@ -140,7 +140,7 @@ Controles:
 Visual:
 - Paleta escura, fundo quase preto.
 - Nave em verde-limão (#CCEC7B).
-- Asteroides em tom âmbar/cinza, sem precisar de sprite externo — formas geométricas
+- Asteroides em tom âmbar/cinza, sem precisar de sprite externo, formas geométricas
   desenhadas no Canvas já bastam.
 - Interface (pontuação, botões) em fonte monoespaçada.
 
@@ -150,8 +150,8 @@ no navegador.</pre>
   </section>
 
   <section>
-    <h2><span class="n">03</span>O resultado — jogue agora</h2>
-    <p class="lead">Sem retoque de gameplay depois da primeira geração — o que está abaixo é o resultado direto do prompt acima.</p>
+    <h2><span class="n">03</span>O resultado: jogue agora</h2>
+    <p class="lead">Sem retoque de gameplay depois da primeira geração, o que está abaixo é o resultado direto do prompt acima.</p>
     <div class="game-wrap">
       <div class="game-hud">
         <span>Pontos: <b id="scoreDisplay">0</b></span>
@@ -174,7 +174,7 @@ no navegador.</pre>
   <a class="ghost" href="/case-studies/prompt-followup-vendas-sdr.html">Ver a demonstração de few-shot pra Vendas →</a>
 </div>
 
-<footer class="foot">Exercício autoral de engenharia de prompt (zero-shot) — Eduardo Serpa.</footer>
+<footer class="foot">Exercício autoral de engenharia de prompt (zero-shot) | Eduardo Serpa.</footer>
 
 <script>
   (function () {
@@ -240,7 +240,7 @@ no navegador.</pre>
   }
 
   function drawShip() {
-    ctx.fillStyle = '#ccec7b';
+    ctx.fillStyle = '#ffc933';
     ctx.beginPath();
     ctx.moveTo(ship.x + ship.w / 2, ship.y);
     ctx.lineTo(ship.x, ship.y + ship.h);
@@ -250,7 +250,7 @@ no navegador.</pre>
   }
 
   function drawAsteroid(a) {
-    ctx.fillStyle = '#e8a659';
+    ctx.fillStyle = '#8f92ff';
     ctx.beginPath();
     ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
     ctx.fill();
@@ -285,7 +285,7 @@ no navegador.</pre>
 
   function render() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0a0b0e';
+    ctx.fillStyle = '#0d0d22';
     ctx.fillRect(0, 0, W, H);
     drawShip();
     for (var i = 0; i < asteroids.length; i++) drawAsteroid(asteroids[i]);
@@ -303,7 +303,7 @@ no navegador.</pre>
   function gameOver() {
     running = false;
     if (rafId) cancelAnimationFrame(rafId);
-    statusDisplay.textContent = 'Fim de jogo — pontos: ' + Math.floor(score);
+    statusDisplay.textContent = 'Fim de jogo: pontos: ' + Math.floor(score);
     playBtn.textContent = '↻ Jogar de novo';
     playBtn.style.display = 'inline-block';
   }

@@ -1,64 +1,46 @@
-import { ShoppingCart, Building2, LayoutDashboard, TrendingUp, Shirt, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Heading } from "./Heading";
 import { Reveal } from "./Reveal";
-import { BentoGrid, type BentoItem } from "./ui/bento-grid";
 import { projects } from "@/data";
 
-const iconByTag: Record<string, typeof ShoppingCart> = {
-  "E-commerce": ShoppingCart,
-  Institucional: Building2,
-  App: LayoutDashboard,
-};
-
 export function Projects() {
-  const items: BentoItem[] = projects.map((p) => {
-    const Icon = iconByTag[p.tag] ?? FileText;
-    return {
-      title: p.title,
-      description: p.description,
-      tag: p.tag,
-      stats: p.stats,
-      href: p.href,
-      featured: p.featured,
-      colSpan: p.colSpan,
-      chrome: "browser",
-      icon: <Icon className="h-[18px] w-[18px] stroke-[1.5]" />,
-    };
-  });
-
   return (
-    <section id="projetos" className="mx-auto max-w-[1120px] border-t border-line-soft px-6 py-24 sm:px-10">
-      <Reveal>
-        <span className="font-mono text-[13px] uppercase tracking-[0.12em] text-amber">04 / Projetos</span>
-        <h2 className="mt-2.5 max-w-[720px] text-[clamp(26px,3.4vw,38px)] font-semibold">
-          Cases reais, muitos construídos na Lucerpy.
-        </h2>
-        <p className="mt-3.5 max-w-[720px] text-[15px] text-text-dim">
-          Uma seleção de projetos de e-commerce e sites institucionais, incluindo trabalhos autorais assinados pela
-          minha própria agência, a{" "}
-          <a
-            href="https://lucerpy.com.br"
-            target="_blank"
-            rel="noopener"
-            className="border-b border-amber/40 text-amber hover:border-lime hover:text-lime"
-          >
+    <section id="projetos" className="bg-tinta px-5 py-16 text-papel sm:px-10 lg:py-24">
+      <div className="mx-auto max-w-[1480px]">
+        <Heading title="Projetos">
+          Lojas e sites institucionais, vários deles assinados pela minha agência, a{" "}
+          <a href="https://lucerpy.com.br" target="_blank" rel="noopener" className="font-bold text-sinal underline underline-offset-4">
             Lucerpy
           </a>
           .
-        </p>
-      </Reveal>
+        </Heading>
 
-      <Reveal delay={0.1} className="mt-10">
-        <BentoGrid items={items} />
-      </Reveal>
+        <ul className="mt-10 grid border-t-4 border-sinal md:grid-cols-2 md:gap-x-10">
+          {projects.map((p) => (
+            <li key={p.href} className="border-b border-papel/25">
+              <Reveal className="h-full">
+                <a href={p.href} target="_blank" rel="noopener" className="group flex h-full flex-col py-7">
+                  <span className="font-mono text-[12.5px] text-papel/70">{p.tag}</span>
+                  <h3 className="expandida mt-2 flex items-start justify-between gap-4 text-[clamp(28px,3.4vw,52px)] font-black uppercase group-hover:text-sinal">
+                    {p.title}
+                    <ArrowUpRight className="h-7 w-7 shrink-0" />
+                  </h3>
+                  <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-papel/80">{p.description}</p>
+                  <p className="mt-auto flex flex-wrap gap-x-6 pt-4 font-mono text-[13px] text-sinal">
+                    {p.stats.map((s) => (
+                      <span key={s}>{s}</span>
+                    ))}
+                  </p>
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
 
-      <a
-        href="https://lucerpy.com.br/projetos"
-        target="_blank"
-        rel="noopener"
-        className="mt-9 inline-block border-b border-lime/40 font-mono text-sm text-lime hover:border-white hover:text-white"
-      >
-        Ver portfólio completo na Lucerpy ↗
-      </a>
+        <a href="https://lucerpy.com.br/projetos" target="_blank" rel="noopener" className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-bold underline decoration-2 underline-offset-4 hover:text-sinal">
+          Ver o portfólio completo na Lucerpy <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
     </section>
   );
 }

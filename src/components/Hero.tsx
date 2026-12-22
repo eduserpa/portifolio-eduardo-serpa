@@ -21,7 +21,7 @@ const rise = (delay: number) => ({
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-cobalto font-grotesk text-papel">
+    <section id="top" className="relative overflow-hidden bg-cobalto text-papel">
       <div className="relative mx-auto flex min-h-[calc(100svh-68px-92px)] max-w-[1560px] flex-col px-5 sm:px-10">
         {/* Foto real em duotom: o fundo escuro do estúdio some dentro do cobalto */}
         <div className="pointer-events-none relative -mx-5 h-[40svh] sm:-mx-10 lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:mx-0 lg:h-auto lg:w-[44%]">

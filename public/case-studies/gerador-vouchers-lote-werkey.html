@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de vouchers em lote com IA — Eduardo Serpa</title>
+  <title>Gerador de vouchers em lote com IA | Eduardo Serpa</title>
   <meta name="description" content="Caso real na Werkey: agente de IA escreveu o PHP de um gerador de vouchers de desconto em lote, com link já aplicado e QR opcional, pra tirar marketing/atendimento da geração manual um a um." />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./case-study.css" />
 </head>
 <body>
@@ -19,13 +19,13 @@
 </div>
 
 <header class="hero">
-  <p class="eyebrow">Caso real — automação interna de Marketing &amp; Atendimento, Werkey</p>
+  <p class="eyebrow">Caso real: automação interna de Marketing &amp; Atendimento, Werkey</p>
   <h1>De um voucher por vez a um lote inteiro, sem tocar em código</h1>
   <p class="dek">
     Na Werkey, o time de marketing e atendimento gerava cada voucher de desconto na mão, um por
     um, direto no painel. Direcionei um agente de IA a escrever o PHP de uma ferramenta que gera
     vouchers <strong>em lote</strong>, cada um já com o desconto aplicado direto no link e QR code
-    opcional — sem framework pesado, porque quem ia manter aquilo depois não era desenvolvedor.
+    opcional, sem framework pesado, porque quem ia manter aquilo depois não era desenvolvedor.
   </p>
   <div class="stat-strip">
     <div class="stat"><b>1 → N</b><span>de gerar um voucher por vez pra um lote inteiro numa execução</span></div>
@@ -43,7 +43,7 @@
     <p>
       Toda vez que marketing precisava rodar uma campanha com cupons individuais, ou atendimento
       precisava compensar um cliente rápido, o processo era manual: abrir o painel, criar o
-      código, copiar o link, repetir — um cliente, um cupom, uma vez. Pra um lote de campanha ou
+      código, copiar o link, repetir, um cliente, um cupom, uma vez. Pra um lote de campanha ou
       pra várias solicitações de atendimento no mesmo dia, isso virava trabalho repetitivo que
       tirava tempo de gente que devia estar cuidando de cliente, não de painel.
     </p>
@@ -51,7 +51,7 @@
 
   <section>
     <h2><span class="n">02</span>A especificação dada ao agente de IA</h2>
-    <p class="lead">O ponto não era só "gerar código" — era gerar uma ferramenta que alguém sem conhecimento técnico pudesse operar sozinho.</p>
+    <p class="lead">O ponto não era só "gerar código", era gerar uma ferramenta que alguém sem conhecimento técnico pudesse operar sozinho.</p>
     <div class="prompt-block">
       <div class="prompt-head">
         <span>spec-gerador-vouchers.md</span>
@@ -63,7 +63,7 @@ comando ou botão simples) que gere vouchers de desconto em lote para uma loja S
 partir de uma lista de e-mails ou de uma quantidade informada.
 
 Quem vai usar: pessoas do time de marketing e atendimento, sem conhecimento técnico. Elas
-não devem precisar tocar em código — só rodar o script ou clicar em um botão e receber o
+não devem precisar tocar em código, só rodar o script ou clicar em um botão e receber o
 resultado pronto pra usar.
 
 Entrada:
@@ -78,12 +78,12 @@ Saída, por voucher:
 3. QR code do link, opcional, pra uso impresso ou em WhatsApp
 
 Regras (sempre siga, nesta ordem de prioridade):
-1. Gere o código de desconto único ANTES de qualquer gravação — nunca deixe colisão de
+1. Gere o código de desconto único ANTES de qualquer gravação, nunca deixe colisão de
    código chegar até a API da Shopify.
 2. O link final tem que funcionar clicando direto, sem o cliente digitar cupom no
-   checkout — esse é o requisito mais importante, é o que economiza tempo de quem usa.
+   checkout, esse é o requisito mais importante, é o que economiza tempo de quem usa.
 3. Rode em lote: uma execução gera N vouchers de uma vez, nunca N execuções manuais.
-4. Sem dependência pesada — quem mantém isso depois não é dev sênior.
+4. Sem dependência pesada, quem mantém isso depois não é dev sênior.
 5. Saída em formato simples (CSV ou lista no terminal) que dá pra colar direto numa
    planilha ou ferramenta de e-mail marketing.</pre>
     </div>
@@ -95,7 +95,7 @@ Regras (sempre siga, nesta ordem de prioridade):
       <table class="reason">
         <thead><tr><th>Decisão</th><th>Por que importa pro time não-técnico</th></tr></thead>
         <tbody>
-          <tr><td>Link com desconto pré-aplicado</td><td>Cliente não digita cupom no checkout — menos passo, menos erro de digitação, menos abandono.</td></tr>
+          <tr><td>Link com desconto pré-aplicado</td><td>Cliente não digita cupom no checkout, menos passo, menos erro de digitação, menos abandono.</td></tr>
           <tr><td>Geração em lote</td><td>Uma campanha de 30 clientes vira uma execução, não 30 cliques repetidos no painel.</td></tr>
           <tr><td>QR opcional</td><td>Atendimento consegue mandar por WhatsApp ou imprimir, sem depender de o cliente clicar num link de e-mail.</td></tr>
           <tr><td>Sem framework pesado</td><td>A ferramenta sobrevive a troca de time sem precisar de um dev pra manter dependência.</td></tr>
@@ -108,7 +108,7 @@ Regras (sempre siga, nesta ordem de prioridade):
   <section>
     <h2><span class="n">04</span>Onde isso está hoje</h2>
     <p>
-      Essa automação é a base do <code>voucher-generator-hub</code>, publicado no meu GitHub — a
+      Essa automação é a base do <code>voucher-generator-hub</code>, publicado no meu GitHub, a
       versão atual evoluiu pra também ler o catálogo direto do SharePoint e manter trilha de
       auditoria de cada voucher emitido. O princípio é o mesmo: tirar gente de marketing e
       atendimento da geração manual, uma de cada vez.

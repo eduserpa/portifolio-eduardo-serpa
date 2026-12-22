@@ -1,16 +1,16 @@
 :root {
-  --bg: #0c0d11;
-  --bg-card: #15171d;
-  --bg-raise: #14161c;
-  --line: #24272f;
-  --line-soft: #1b1d24;
-  --text: #edeef0;
-  --text-dim: #9aa0ac;
-  --text-faint: #5c626f;
-  --lime: #ccec7b;
-  --amber: #e8a659;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --bg: #f1f2f8;
+  --bg-card: #ffffff;
+  --bg-raise: #e6e8f3;
+  --line: #c3c5de;
+  --line-soft: #d6d8ea;
+  --text: #0d0d22;
+  --text-dim: #3f3f5c;
+  --text-faint: #5a5a76;
+  --lime: #2b2fd4;
+  --amber: #2b2fd4;
+  --font-display: "Archivo", sans-serif;
+  --font-body: "Archivo", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -25,7 +25,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--lime); color: #0c0d11; }
+::selection { background: #ffc933; color: #0d0d22; }
 
 a { color: var(--amber); text-decoration: none; }
 a:hover { color: var(--lime); }
@@ -275,3 +275,23 @@ footer.foot {
   color: var(--text-faint);
   font-size: 0.85rem;
 }
+
+/* Redesenho: mesma paleta e tipografia do portfólio */
+.topbar { background: #0d0d22; border-bottom: 0; backdrop-filter: none; }
+.topbar .brand, .topbar a.back { color: #f1f2f8; }
+.topbar .brand span, .topbar a.back:hover { color: #ffc933; }
+header.hero { background: #2b2fd4; color: #f1f2f8; box-shadow: 0 0 0 100vmax #2b2fd4; clip-path: inset(0 -100vmax); border-bottom: 0; }
+header.hero .eyebrow { color: #ffc933; }
+header.hero .dek, header.hero .dek strong { color: #f1f2f8; }
+h1 { font-stretch: 125%; font-weight: 900; }
+h2 { font-stretch: 112%; font-weight: 800; }
+.stat-strip, .stat { border-radius: 0; }
+.stat b { color: #2b2fd4; }
+.stat span { color: #3f3f5c; }
+.prompt-block { background: #0d0d22; color: #f1f2f8; }
+.prompt-head { background: #1a1a36; }
+.prompt-head span, .copy-btn { color: #f1f2f8; }
+.copy-btn:hover { border-color: #ffc933; color: #ffc933; }
+.cta a.btn, .cta a.btn:hover { background: #ffc933; color: #0d0d22; border-radius: 0; }
+.cta a.btn:hover { background: #0d0d22; color: #ffc933; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
